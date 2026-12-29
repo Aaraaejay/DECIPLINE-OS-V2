@@ -525,7 +525,6 @@ body[data-page="history"] .progress span{background:linear-gradient(90deg,#2c86e
 
 <button type="button" class="log-meal-cta" onclick="openLogMealSheet()">＋ Log Meal</button>
 
-<div id="mealDiaryHost"></div>
 <div id="foodMicrosSummary"></div>
 </section>
 
@@ -572,7 +571,7 @@ body[data-page="history"] .progress span{background:linear-gradient(90deg,#2c86e
 <details class="accordion settings-sub" id="settingsBackup"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> &nbsp; Backup &amp; Data</span><span class="pill">Local storage</span></summary><div class="accordion-body"><p class="sub">All records are stored locally on this device. Export backups regularly and keep a copy somewhere safe. Importing a backup replaces the current records.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><p class="sub">No account, subscription or internet connection is required after installation.</p><button class="danger" onclick="clearAll()">Delete all app data</button></div></details>
 </div></details>
 </section>
-<footer>DISCIPLINE OS 3.6.1 · LOCAL-FIRST</footer></main>
+<footer>DISCIPLINE OS 3.6.2 · LOCAL-FIRST</footer></main>
 <div id="appConfirm" hidden style="position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:22px" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" onclick="if(event.target===this)closeAppConfirm()"><div style="width:min(100%,360px);background:#151a20;border:1px solid #39444e;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009"><div id="appConfirmTitle" style="font-size:16px;font-weight:800;margin-bottom:8px">Discipline OS</div><div id="appConfirmMessage" class="sub" style="font-size:13px;margin-bottom:18px">Are you sure?</div><div class="actions" style="justify-content:flex-end"><button class="secondary" onclick="closeAppConfirm()">Cancel</button><button id="appConfirmOk" class="danger" onclick="acceptAppConfirm()">Delete</button></div></div></div>
 
 <div id="appToast" class="toast" role="status" aria-live="polite"></div>
@@ -731,7 +730,7 @@ function renderWeightHistory(dates){let a=db.measurements.filter(x=>(!dates||dat
 
 function toggleHabit(i,on){haptic(10);snapshotTargets(activeDate);let a=dayChecks(activeDate);db.checks[activeDate]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}function habitHTML(id){let el=$(id);if(!el)return;let done=dayChecks(activeDate);el.innerHTML=db.habits.map((h,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${esc(h)}</span></label>`).join('')}function editHabits(){showAppPrompt({title:'Edit daily habits',hint:'Enter up to 10 habits, one per line.',value:db.habits.join('\n'),multiline:true},raw=>{let a=raw.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(a.length){db.habits=a;save();showToast('Habits updated')}})} function resetHabits(){db.checks[activeDate]=[];save()}
 function sleepMinutes(a,b){if(!a||!b)return 0;let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),m=bh*60+bm-(ah*60+am);return m<0?m+1440:m}function updateSleepDuration(){let s=db.sleep[activeDate]||{},a=$('bedtime').value||s.bedtime,b=$('waketime').value||s.waketime,m=sleepMinutes(a,b);$('sleepDuration').textContent=m?`Planned sleep window: ${Math.floor(m/60)}h ${m%60}m`:'Enter bedtime and wake time to see the planned sleep window.'}function saveSleep(){db.sleep[activeDate]={bedtime:$('bedtime').value,waketime:$('waketime').value};$('sleepStatus').textContent='Sleep schedule saved.';save()}function saveDailyPlan(){db.dailyPlans=db.dailyPlans||{};db.restDays=db.restDays||{};db.dailyPlans[activeDate]={...(db.dailyPlans[activeDate]||{}),note:$('planNote').value};db.restDays[activeDate]=$('restDay').checked;$('planStatus').textContent='Note saved for '+formatDate(activeDate)+'.';save()}
-function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.1-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v3.6.1-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
+function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v3.6.2-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
 
 function consistencyDays(){let d=new Date(today()+'T12:00:00'),count=0;for(let i=0;i<366;i++){let k=localDate(d),has=(db.checks[k]||[]).length>0||(db.study||[]).some(x=>x.date===k&&studySeconds(x)>0)||(db.workouts||[]).some(x=>x.date===k);if(!has&&!(db.restDays||{})[k])break;count++;d.setDate(d.getDate()-1)}return count}
 function renderLifestyleMeta(){if($('consistencyStreak'))$('consistencyStreak').textContent=consistencyDays()+' days';let t=db.backupMeta?.exportedAt,days=t?Math.floor((Date.now()-new Date(t).getTime())/86400000):null;$('backupReminder').textContent=!t?'No backup recorded yet · export a JSON backup and keep it outside the phone.':days>=7?'Backup reminder · last export was '+days+' days ago. Make a fresh copy.':'Last backup exported '+days+' day(s) ago · keep another copy outside the device.'}
@@ -1436,7 +1435,7 @@ async function toggleAiMic(){
     return;
   }
   let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return showToast('Voice input unavailable here — tap the mic on your keyboard.',true);
+  if(!SR){$('aiInput')?.focus();return showToast('In-app mic isn\'t available in this build — tap the mic on your keyboard.',true);}
   if(aiListening){try{aiRecognition?.stop()}catch(e){}return}
   try{
     aiRecognition=new SR();aiRecognition.lang='en-IN';aiRecognition.interimResults=false;aiRecognition.maxAlternatives=1;
@@ -1672,24 +1671,11 @@ confirmAddScaledFood=function(){
 
 // Override renderFoodLogger to render the 4 collapsible Meal Diary sections (Breakfast, Lunch, Dinner, Snacks)
 renderFoodLogger=function(){
-  let d=nutritionSelectedDate,list=db.foodLogs?.[d]||[],host=$('mealDiaryHost'),mHost=$('foodMicrosSummary');
-  if(host){
-    host.innerHTML=MEAL_SLOTS.map(([slot,label])=>{
-      let items=list.filter(x=>(x.meal&&MEAL_SLOTS.some(m=>m[0]===x.meal)?x.meal:'snacks')===slot);
-      let kcal=Math.round(items.reduce((s,x)=>s+(+x.calories||0),0));
-      let pro=Math.round(items.reduce((s,x)=>s+(+x.protein||0),0));
-      let itemsHtml=items.length?items.map(x=>{
-        let badge=x.source==='ai'?'<span class="food-badge ai">AI EST</span>':'';
-        return `<div class="food-log-item"><div style="min-width:0"><b>${esc(x.name)}${badge}</b><div class="sub">${x.grams?x.grams+'g · ':''}${x.calories} kcal · ${x.protein}g P · ${x.carbs}g C · ${x.fat}g F</div></div><button class="ghost" style="min-height:32px;padding:3px 9px" onclick="deleteFoodLogItem('${d}','${x.id}')" aria-label="Remove food">×</button></div>`;
-      }).join(''):'<div class="sub" style="padding:4px 0 8px">Nothing logged for '+label.slice(2).trim().toLowerCase()+' yet.</div>';
-      return `<details class="accordion meal-diary-group"><summary><span>${label}</span><span class="pill">${items.length?`${kcal} kcal · ${pro}g P`:'0 kcal'}</span></summary><div class="accordion-body">${itemsHtml}<div class="actions" style="margin-top:8px"><button class="secondary" style="min-height:34px;padding:5px 11px;font-size:11px" onclick="openLogMealSheet('${slot}')">＋ Add to ${label.slice(2).trim()}</button></div></div></details>`;
-    }).join('');
-  }
+  let d=nutritionSelectedDate,list=db.foodLogs?.[d]||[],mHost=$('foodMicrosSummary');
   let totals={};list.forEach(x=>Object.entries(x.micros||{}).forEach(([k,o])=>{if(!totals[k])totals[k]={v:0,u:o.u};totals[k].v+=+o.v||0}));
   let entries=Object.entries(totals);
   if(mHost)mHost.innerHTML=entries.length?`<div class="card" style="padding:13px"><small><b>TRACKED MICRONUTRIENTS · ${d===today()?'TODAY':formatDate(d)}</b></small><div class="micro-grid">${entries.map(([k,o])=>`<div class="micro-chip"><span>${esc(k)}</span><b>${o.v.toFixed(1)}${esc(o.u)}</b></div>`).join('')}</div></div>`:'';
 };
-
 // Also close logMealModal on Escape
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('logMealModal')&&!$('logMealModal').hidden)closeLogMealSheet()});
 

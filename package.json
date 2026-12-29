@@ -1,8 +1,8 @@
 {
   "name": "discipline-os",
-  "version": "3.6.1",
+  "version": "3.6.2",
   "private": true,
-  "description": "Discipline OS — Android APK wrapper with Health Connect, Native Speech & AI",
+  "description": "Discipline OS \u2014 Android APK wrapper with Health Connect & AI",
   "scripts": {
     "cap:sync": "npx cap sync android"
   },
