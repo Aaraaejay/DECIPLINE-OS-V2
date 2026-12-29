@@ -18,14 +18,18 @@ if vars_path.exists():
 else:
     print(f"Warning: {vars_path} not found.")
 
-# 2. Add Health Connect permissions, queries, and rationale intents to AndroidManifest.xml
+# 2. Add Health Connect permissions (core + extended), queries, and rationale intents
 manifest_path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
 content = manifest_path.read_text(encoding="utf-8")
 
 permissions = [
+    "android.permission.CAMERA",
     "android.permission.health.READ_STEPS",
     "android.permission.health.READ_DISTANCE",
+    "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
     "android.permission.health.READ_HEART_RATE",
+    "android.permission.health.READ_RESTING_HEART_RATE",
+    "android.permission.health.READ_HEART_RATE_VARIABILITY",
     "android.permission.health.READ_SLEEP",
     "android.permission.health.READ_OXYGEN_SATURATION",
 ]
@@ -38,17 +42,17 @@ for p in permissions:
 if perm_lines:
     content = content.replace("<application", "\n".join(perm_lines) + "\n\n    <application", 1)
 
-queries_block = '''    <queries>
+queries_block = """    <queries>
         <package android:name="com.google.android.apps.healthdata" />
         <intent>
             <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
         </intent>
-    </queries>'''
+    </queries>"""
 
 if "com.google.android.apps.healthdata" not in content:
     content = content.replace("<application", queries_block + "\n\n    <application", 1)
 
-intent_block = '''
+intent_block = """
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
@@ -56,10 +60,10 @@ intent_block = '''
                 <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
-'''
+"""
 
 if "ACTION_SHOW_PERMISSIONS_RATIONALE" not in content.split("<application", 1)[-1]:
     content = content.replace("</activity>", intent_block + "        </activity>", 1)
 
 manifest_path.write_text(content, encoding="utf-8")
-print("Patched AndroidManifest.xml with Health Connect permissions, queries, and rationale intents.")
+print("Patched AndroidManifest.xml with Health Connect core+extended permissions, camera, queries, and rationale intents.")
