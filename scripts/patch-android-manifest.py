@@ -1,5 +1,24 @@
 import pathlib
+import re
 
+# 1. Raise minSdkVersion to at least 26 (Android 8.0) for Health Connect / @capgo/capacitor-health
+vars_path = pathlib.Path("android/variables.gradle")
+if vars_path.exists():
+    vars_text = vars_path.read_text(encoding="utf-8")
+    updated_vars, count = re.subn(
+        r"(minSdkVersion\s*=\s*)(\d+)",
+        lambda m: m.group(1) + str(max(26, int(m.group(2)))),
+        vars_text,
+    )
+    if count:
+        vars_path.write_text(updated_vars, encoding="utf-8")
+        print(f"Updated minSdkVersion to at least 26 in {vars_path}.")
+    else:
+        print(f"minSdkVersion line not found in {vars_path}.")
+else:
+    print(f"Warning: {vars_path} not found.")
+
+# 2. Add Health Connect permissions, queries, and rationale intents to AndroidManifest.xml
 manifest_path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
 content = manifest_path.read_text(encoding="utf-8")
 
