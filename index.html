@@ -542,7 +542,7 @@ body[data-page="history"] .progress span{background:linear-gradient(90deg,#2c86e
 <details class="accordion settings-sub" id="settingsBackup"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> &nbsp; Backup &amp; Data</span><span class="pill">Local storage</span></summary><div class="accordion-body"><p class="sub">All records are stored locally on this device. Export backups regularly and keep a copy somewhere safe. Importing a backup replaces the current records.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><p class="sub">No account, subscription or internet connection is required after installation.</p><button class="danger" onclick="clearAll()">Delete all app data</button></div></details>
 </div></details>
 </section>
-<footer>DISCIPLINE OS 3.5.0 · LOCAL-FIRST</footer></main>
+<footer>DISCIPLINE OS 3.5.1 · LOCAL-FIRST</footer></main>
 <div id="appConfirm" hidden style="position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:22px" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" onclick="if(event.target===this)closeAppConfirm()"><div style="width:min(100%,360px);background:#151a20;border:1px solid #39444e;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009"><div id="appConfirmTitle" style="font-size:16px;font-weight:800;margin-bottom:8px">Discipline OS</div><div id="appConfirmMessage" class="sub" style="font-size:13px;margin-bottom:18px">Are you sure?</div><div class="actions" style="justify-content:flex-end"><button class="secondary" onclick="closeAppConfirm()">Cancel</button><button id="appConfirmOk" class="danger" onclick="acceptAppConfirm()">Delete</button></div></div></div>
 
 <div id="appToast" class="toast" role="status" aria-live="polite"></div>
@@ -634,7 +634,7 @@ $('ambientType')?.addEventListener('change',()=>{if(ambientPlaying){stopAmbientS
 // Record page visibility changes as context events, without claiming to identify the other app.
 let focusWasHidden=false;document.addEventListener('visibilitychange',()=>{if(!db.timer||!db.timer.runningSince)return;db.timer.events=db.timer.events||[];if(document.hidden&&!focusWasHidden){focusWasHidden=true;db.timer.events.push({type:'Discipline OS went to background or screen locked',at:Date.now(),elapsedSeconds:Math.floor(timerElapsed()/1000)});save()}else if(!document.hidden&&focusWasHidden){focusWasHidden=false;db.timer.events.push({type:'Returned to Discipline OS',at:Date.now(),elapsedSeconds:Math.floor(timerElapsed()/1000)});save();renderTimer()}});
 
-$('todayLine').textContent='Build consistency. One day at a time.';$('workoutDate').value=today();updateWorkoutDateLabel();$('rangeTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{range=b.dataset.range;$('rangeTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderHistory()}));render();renderFitness();showTab('home');initDial();if(db.timer&&db.timer.runningSince){timerTick=setInterval(renderTimer,1000)}if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+// [3.5.1] Boot moved to end of script after all declarations
 
 
 // 3.2.2 · Toast notifications
@@ -1362,4 +1362,8 @@ sendAiMessage=async function(){
 };
 const _prevOpenAiDrawer=openAiDrawer;
 openAiDrawer=function(){updateTtsBtn();_prevOpenAiDrawer()};
+
+
+// 3.5.1 · App Boot (runs after all const/let/function declarations)
+$('todayLine').textContent='Build consistency. One day at a time.';$('workoutDate').value=today();updateWorkoutDateLabel();$('rangeTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{range=b.dataset.range;$('rangeTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderHistory()}));render();renderFitness();showTab('home');initDial();if(db.timer&&db.timer.runningSince){timerTick=setInterval(renderTimer,1000)}if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
