@@ -1,0 +1,31 @@
+DISCIPLINE OS 3.2.2 — ALL-IN-ONE FOLDER (WEB APP + ANDROID APK)
+
+Everything is in ONE folder so you only have to upload once.
+
+STEP 1 — EXTRACT THIS ZIP
+Extract the ZIP on your laptop. Open the folder "discipline-os-3.2.2".
+
+STEP 2 — UPLOAD TO GITHUB
+Option A (Safest — keeps your old live app untouched):
+- Create a new repository on GitHub (for example: DISCIPLINE-OS-322).
+- Click "Add file" -> "Upload files".
+- Drag ALL files and folders from inside "discipline-os-3.2.2" onto GitHub and click "Commit changes".
+
+Option B (Replace your existing repo):
+- Open your existing repo on GitHub, click "Add file" -> "Upload files", drag everything from inside "discipline-os-3.2.2" into the root, and commit.
+  (Note: This build uses the preview storage key disciplineOS_321_preview so it won't overwrite your old disciplineOS_v1 data. Export a backup first just to be safe.)
+
+STEP 3 — CHECK IF GITHUB UPLOADED THE BUILD WORKFLOW
+GitHub's website sometimes skips the hidden ".github" folder during drag-and-drop.
+- Click the "Actions" tab at the top of your GitHub repository.
+- If you see "Build Discipline OS Android APK" already running, you are done!
+- If the Actions tab looks empty:
+  1. Click "set up a workflow yourself".
+  2. Name the file: build-android-apk.yml
+  3. Open "PASTE_INTO_GITHUB_ACTIONS.yml" from this folder, copy everything inside it, paste it into GitHub, and click "Commit changes".
+
+STEP 4 — DOWNLOAD & INSTALL THE ANDROID APK (FOR NOISEFIT + GOOGLE FIT SYNC)
+- Wait ~3-4 minutes for the green checkmark in the "Actions" tab.
+- Click the completed run -> scroll to "Artifacts" at the bottom -> download "Discipline-OS-3.2.2-Android-APK".
+- Unzip it, transfer "app-debug.apk" to your Galaxy M53, and install it.
+- Open the app -> Fitness tab -> tap "Connect" on the Health Connect banner to sync NoiseFit and Google Fit.

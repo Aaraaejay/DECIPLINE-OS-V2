@@ -1,0 +1,8 @@
+{
+  "appId": "com.disciplineos.app",
+  "appName": "Discipline OS",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#050607"
+  }
+}
