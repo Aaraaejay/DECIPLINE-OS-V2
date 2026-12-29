@@ -24,6 +24,7 @@ content = manifest_path.read_text(encoding="utf-8")
 
 permissions = [
     "android.permission.CAMERA",
+    "android.permission.RECORD_AUDIO",
     "android.permission.health.READ_STEPS",
     "android.permission.health.READ_DISTANCE",
     "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
