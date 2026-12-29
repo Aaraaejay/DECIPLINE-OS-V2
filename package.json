@@ -2,14 +2,15 @@
   "name": "discipline-os",
   "version": "3.6.1",
   "private": true,
-  "description": "Discipline OS \u2014 Android APK wrapper with Health Connect, Native Speech & AI",
+  "description": "Discipline OS — Android APK wrapper with Health Connect, Native Speech & AI",
   "scripts": {
     "cap:sync": "npx cap sync android"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
     "@capacitor/android": "^8.0.0",
-    "@capgo/capacitor-health": "^8.4.5"
+    "@capgo/capacitor-health": "^8.4.5",
+    "@capgo/capacitor-speech-recognition": "^8.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0"
