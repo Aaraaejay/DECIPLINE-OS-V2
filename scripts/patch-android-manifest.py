@@ -18,7 +18,7 @@ if vars_path.exists():
 else:
     print(f"Warning: {vars_path} not found.")
 
-# 2. Add Health Connect permissions (core + extended), queries, and rationale intents
+# 2. Add Health Connect permissions (core + extended including Respiratory Rate), camera, queries, and rationale intents
 manifest_path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
 content = manifest_path.read_text(encoding="utf-8")
 
@@ -30,6 +30,7 @@ permissions = [
     "android.permission.health.READ_HEART_RATE",
     "android.permission.health.READ_RESTING_HEART_RATE",
     "android.permission.health.READ_HEART_RATE_VARIABILITY",
+    "android.permission.health.READ_RESPIRATORY_RATE",
     "android.permission.health.READ_SLEEP",
     "android.permission.health.READ_OXYGEN_SATURATION",
 ]
@@ -66,4 +67,4 @@ if "ACTION_SHOW_PERMISSIONS_RATIONALE" not in content.split("<application", 1)[-
     content = content.replace("</activity>", intent_block + "        </activity>", 1)
 
 manifest_path.write_text(content, encoding="utf-8")
-print("Patched AndroidManifest.xml with Health Connect core+extended permissions, camera, queries, and rationale intents.")
+print("Patched AndroidManifest.xml with Health Connect core+extended permissions (incl. Respiratory Rate), camera, queries, and rationale intents.")
