@@ -456,21 +456,291 @@ body[data-page="history"] .progress span{background:linear-gradient(90deg,#2c86e
 .subj-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
 .subj-details>summary::-webkit-details-marker{display:none}
 .subj-details-body{padding:6px 0 8px 4px}
+
+/* ===== DISCIPLINE OS v4.0 · SOLO LEVELING SYSTEM LAYER ===== */
+@keyframes sysHoloSweep {
+  0%, 100% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  45% { opacity: 0; }
+  55% { opacity: 0.16; }
+  75% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+@keyframes sysPulseGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.14), inset 0 0 14px rgba(56, 189, 248, 0.05); }
+  50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.28), inset 0 0 18px rgba(56, 189, 248, 0.11); }
+}
+@keyframes penaltyBreath {
+  0%, 100% { box-shadow: 0 0 16px rgba(251, 113, 133, 0.18), inset 0 0 12px rgba(251, 113, 133, 0.06); border-color: rgba(251, 113, 133, 0.42); }
+  50% { box-shadow: 0 0 30px rgba(251, 113, 133, 0.38), inset 0 0 18px rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.72); }
+}
+@keyframes sysBannerIn {
+  from { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.sys-window {
+  position: relative;
+  background: linear-gradient(165deg, rgba(12, 22, 38, 0.94) 0%, rgba(5, 8, 15, 0.98) 60%, #03050a 100%);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  animation: sysPulseGlow 5.5s ease-in-out infinite;
+}
+.sys-window::before {
+  content: "";
+  position: absolute; top: 0; left: 0; width: 42%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.25), transparent);
+  pointer-events: none;
+  animation: sysHoloSweep 9s ease-in-out infinite;
+}
+.sys-window::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #38bdf8 12px, transparent 12px) 0 0 / 100% 2px no-repeat,
+    linear-gradient(180deg, #38bdf8 12px, transparent 12px) 0 0 / 2px 100% no-repeat,
+    linear-gradient(-90deg, #38bdf8 12px, transparent 12px) 100% 100% / 100% 2px no-repeat,
+    linear-gradient(0deg, #38bdf8 12px, transparent 12px) 100% 100% / 2px 100% no-repeat;
+  opacity: 0.55;
+}
+.sys-window.penalty-active {
+  background: linear-gradient(165deg, rgba(36, 10, 18, 0.95) 0%, rgba(10, 4, 7, 0.98) 70%);
+  border-color: rgba(251, 113, 133, 0.5);
+  animation: penaltyBreath 3.2s ease-in-out infinite;
+}
+.sys-window.penalty-active::after {
+  background:
+    linear-gradient(90deg, #fb7185 12px, transparent 12px) 0 0 / 100% 2px no-repeat,
+    linear-gradient(180deg, #fb7185 12px, transparent 12px) 0 0 / 2px 100% no-repeat,
+    linear-gradient(-90deg, #fb7185 12px, transparent 12px) 100% 100% / 100% 2px no-repeat,
+    linear-gradient(0deg, #fb7185 12px, transparent 12px) 100% 100% / 2px 100% no-repeat;
+}
+.sys-tag {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+.sys-tag.crimson { color: #fb7185; text-shadow: 0 0 10px rgba(251, 113, 133, 0.5); }
+.sys-rank-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; }
+.rank-crest {
+  width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px;
+  background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.32), rgba(10, 16, 28, 0.95) 75%);
+  border: 1.5px solid rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.35), inset 0 0 12px rgba(56, 189, 248, 0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.rank-crest b { font-size: 28px; font-weight: 900; line-height: 1; color: #f8fafc; text-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
+.rank-crest small { font-size: 9px; letter-spacing: 0.14em; color: #38bdf8; font-weight: 800; margin-top: 2px; }
+.sys-xp-track {
+  height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08);
+  overflow: hidden; margin-top: 10px;
+}
+.sys-xp-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #a78bfa);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sys-stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 14px; }
+.sys-stat-box {
+  background: rgba(6, 10, 18, 0.85); border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px; padding: 8px 6px; text-align: center;
+}
+.sys-stat-box small { display: block; font-size: 9.5px; letter-spacing: 0.1em; color: #8b9bb4; font-weight: 800; }
+.sys-stat-box b { display: block; font-size: 17px; font-weight: 850; color: #f4f7fb; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+.sys-stat-mini { height: 4px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
+.sys-stat-mini span { display: block; height: 100%; background: #38bdf8; border-radius: 999px; transition: width 0.6s ease; }
+
+.quest-row {
+  background: rgba(8, 12, 22, 0.85); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 11px 12px; margin-top: 9px;
+}
+.quest-row.done { border-color: rgba(52, 211, 153, 0.42); background: rgba(8, 22, 18, 0.62); }
+.quest-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quest-name { font-size: 13px; font-weight: 750; color: #f4f6fa; }
+.quest-val { font-size: 12px; font-weight: 800; color: #38bdf8; font-variant-numeric: tabular-nums; }
+.quest-row.done .quest-val { color: #34d399; }
+.quest-bar { height: 5px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; margin: 7px 0 8px; }
+.quest-bar span { display: block; height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); border-radius: 999px; transition: width 0.35s ease; }
+.quest-row.done .quest-bar span { background: linear-gradient(90deg, #059669, #34d399); }
+.quest-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.qbtn {
+  background: rgba(56, 189, 248, 0.12); color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 9px;
+  padding: 5px 10px; font-size: 11px; font-weight: 750; cursor: pointer;
+}
+.qbtn:active { transform: scale(0.94); }
+.qbtn.gold { background: rgba(251, 191, 36, 0.14); color: #fde068; border-color: rgba(251, 191, 36, 0.35); }
+.qbtn.ok { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); }
+.qbtn.crimson { background: rgba(251, 113, 133, 0.14); color: #fda4af; border-color: rgba(251, 113, 133, 0.38); }
+
+.physique-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+.physique-slot {
+  background: #05070d; border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 13px; overflow: hidden; text-align: center; padding: 8px;
+}
+.physique-slot img { width: 100%; height: 150px; object-fit: cover; border-radius: 9px; display: block; margin-bottom: 6px; }
+.sys-banner {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  z-index: 9999; min-width: 260px; max-width: 92vw;
+  background: linear-gradient(160deg, rgba(8, 22, 42, 0.96), rgba(4, 9, 18, 0.98));
+  border: 1.5px solid rgba(56, 189, 248, 0.72);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.82), 0 0 26px rgba(56, 189, 248, 0.35);
+  border-radius: 16px; padding: 12px 16px; text-align: center;
+  display: none; animation: sysBannerIn 0.25s ease;
+}
+.sys-banner.show { display: block; }
+.sys-banner.penalty { border-color: rgba(251, 113, 133, 0.78); box-shadow: 0 12px 36px rgba(0,0,0,0.85), 0 0 26px rgba(251, 113, 133, 0.38); }
+.home-sys-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(155deg, rgba(12, 24, 44, 0.94), rgba(6, 9, 16, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 18px; padding: 12px 14px; margin-bottom: 12px; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6), 0 0 18px rgba(56, 189, 248, 0.1);
+}
+
 </style></head><body data-page="home">
 <header><div class="brand"><div class="brand-copy"><div class="eyebrow">PERSONAL COMMAND CENTRE</div><h1>DISCIPLINE OS</h1></div></div><div class="sub" id="todayLine" style="margin:9px 0 0">Build consistency. One day at a time.</div></header>
-<nav class="nav"><button class="active" data-tab="home"><b class="navicon today-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9.5"/></svg></b><span>Today</span></button><button data-tab="study"><b class="navicon study-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v17H7.75A2.75 2.75 0 0 0 5 21.75z"/><path d="M5 4.75v17M8.5 6H16M8.5 9H16"/></svg></b><span>Study</span></button><button data-tab="fitness"><b class="navicon fitness-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M3.5 9.5v5M9 10v4M15 10v4M18 8v8M20.5 9.5v5M9 12h6"/></svg></b><span>Fitness</span></button><button data-tab="nutrition"><b class="navicon nutrition-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.8-2.5.1-4.5 2.5-5M12 7c2.5-2.2 5.6-1.1 6.8.8 2.4 3.8.1 11.3-3.3 13.5-1.6 1-2.5-.1-3.5-.1s-1.9 1.1-3.5.1C5.1 19.1 2.8 11.6 5.2 7.8 6.4 5.9 9.5 4.8 12 7Z"/><path d="M12 7c-1.2-1.1-2.8-1.4-4.1-1.1"/></svg></b><span>Nutrition</span></button><button data-tab="more"><b class="navicon more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></b><span>More</span></button></nav>
+<nav class="nav"><button class="active" data-tab="home"><b class="navicon today-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9.5"/></svg></b><span>Today</span></button><button data-tab="system"><b class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 9 18 21 6 21 2 9 12 2"/><path d="M12 7v10M8 12h8"/></svg></b><span>System</span></button><button data-tab="fitness"><b class="navicon fitness-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M3.5 9.5v5M9 10v4M15 10v4M18 8v8M20.5 9.5v5M9 12h6"/></svg></b><span>Fitness</span></button><button data-tab="nutrition"><b class="navicon nutrition-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.8-2.5.1-4.5 2.5-5M12 7c2.5-2.2 5.6-1.1 6.8.8 2.4 3.8.1 11.3-3.3 13.5-1.6 1-2.5-.1-3.5-.1s-1.9 1.1-3.5.1C5.1 19.1 2.8 11.6 5.2 7.8 6.4 5.9 9.5 4.8 12 7Z"/><path d="M12 7c-1.2-1.1-2.8-1.4-4.1-1.1"/></svg></b><span>Nutrition</span></button><button data-tab="more"><b class="navicon more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></b><span>More</span></button></nav>
 <main class="wrap">
 <section id="home" class="section active">
-<div class="exam-pills" id="homeExamCountdowns"></div>
+<div class="exam-pills" id="homeExamCountdowns" hidden></div>
+<div class="home-sys-strip" onclick="showTab('system')" role="button" tabindex="0">
+  <div style="display:flex;align-items:center;gap:11px;">
+    <div class="rank-crest" style="width:46px;height:46px;border-radius:12px;"><b id="homeRankLetter" style="font-size:21px;">E</b><small style="font-size:8px;">RANK</small></div>
+    <div>
+      <div class="sys-tag" id="homeSysTitle">THE SYSTEM · LVL 1</div>
+      <div style="font-size:13px;font-weight:750;margin-top:2px;" id="homeSysQuestLine">Daily Quest: 0% · Streak 0d</div>
+      <div class="sub" id="homeSysPenaltyLine">Tap to open Quest Window ›</div>
+    </div>
+  </div>
+  <span class="pill" id="homeSysXpPill" style="border-color:rgba(56,189,248,0.4);color:#38bdf8;">0 XP</span>
+</div>
 <div class="card hero dashboard-hero"><div class="row"><div><div class="eyebrow">YOUR DAILY COMMAND CENTRE</div><h2 style="font-size:21px;margin:5px 0 2px">Today, one step at a time.</h2><div class="sub" id="scoreLabel">Build consistency. One day at a time.</div></div><div class="score-display" id="score"><span class="score-earned">0</span><span class="score-target">/100</span></div></div><div class="progress"><span id="scoreBar"></span></div></div>
 <div class="dash-grid">
 <div class="dash-card tap-card" style="text-align:center" onclick="showTab('fitness')" role="button" tabindex="0"><div class="row"><span class="dash-label">STEPS</span><span style="color:#ffad58">● <span class="tap-hint">›</span></span></div><div class="svg-ring-wrap lg" id="homeStepsRing" style="--ring:#ffad58"><svg class="svg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="svg-ring-track" cx="50" cy="50" r="42"/><circle class="svg-ring-fill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="svg-ring-center"><b id="homeStepsValue">0</b><small>STEPS</small></div></div><div class="dashboard-muted" id="homeStepsTarget">of daily goal</div></div>
-<div class="dash-card tap-card" onclick="showTab('study')" role="button" tabindex="0"><div class="row"><span class="dash-label">FOCUSED STUDY</span><span style="color:#b18cff">● <span class="tap-hint">›</span></span></div><div class="dash-value" id="homeStudy">0h 0m</div><div class="dashboard-muted" id="homeStudyTarget">of daily target</div><div class="dash-bar" style="margin-top:15px;--c:#b18cff"><span id="homeStudyBar"></span></div><div class="dashboard-muted" style="margin-top:9px">Study progress</div></div>
+<div class="dash-card tap-card" onclick="showTab('system')" role="button" tabindex="0"><div class="row"><span class="dash-label">RANK OS SYNC</span><span style="color:#38bdf8">● <span class="tap-hint">›</span></span></div><div class="dash-value" id="homeRankSyncVal">0h 00m</div><div class="dashboard-muted" id="homeRankSyncMeta">Synced study · GT --</div><div class="dash-bar" style="margin-top:15px;--c:#38bdf8"><span id="homeRankSyncBar" style="width:0%"></span></div><div class="dashboard-muted" style="margin-top:9px" id="homeRankSyncSub">Tap System to sync</div><span id="homeStudy" hidden></span><span id="homeStudyTarget" hidden></span><span id="homeStudyBar" hidden></span></div>
 </div>
 <div class="macro-panel tap-card" style="margin-bottom:12px" onclick="showTab('nutrition')" role="button" tabindex="0"><div class="row"><b>CALORIES & NUTRITION</b><span class="pill">Today's intake ›</span></div><div class="macro-panel-grid"><div><div class="svg-ring-wrap" id="homeCalorieRing" style="--ring:#ff9b45"><svg class="svg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="svg-ring-track" cx="50" cy="50" r="42"/><circle class="svg-ring-fill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="svg-ring-center"><b id="homeCaloriesValue">0</b><small>KCAL</small></div></div><div class="dashboard-muted" id="homeCaloriesTarget" style="text-align:center">of target</div></div><div><div class="row" style="margin-bottom:5px"><span class="dash-label">MACROS</span><b style="font-size:12px" id="homeProteinValue">0 g protein</b></div><div class="macro-line"><small>PROTEIN</small><div class="dash-bar" style="--c:#55d69a"><span id="homeProteinBar"></span></div><small id="homeProteinText">0 / 150g</small></div><div class="macro-line"><small>CARBS</small><div class="dash-bar" style="--c:#ad8cff"><span id="homeCarbsBar"></span></div><small id="homeCarbsText">0 / 172g</small></div><div class="macro-line"><small>FATS</small><div class="dash-bar" style="--c:#ff657a"><span id="homeFatBar"></span></div><small id="homeFatText">0 / 48g</small></div></div></div><div class="dashboard-muted" id="homeNutritionRemaining"></div></div>
 <div class="card"><div class="row"><h2 id="checklistHeading">Today's priorities</h2><div class="actions" style="gap:6px"><button class="ghost" style="min-height:28px;padding:3px 9px;font-size:10px" onclick="editHabits()">Edit</button><span class="pill" id="habitCount">0/7</span></div></div><div id="homeHabits"></div><div class="dashboard-muted" style="margin-top:8px">Keep the list focused on the habits that matter today.</div></div>
 </section>
-<section id="study" class="section">
+
+<section id="system" class="section">
+  <!-- 1. PLAYER STATUS & HUNTER RANK -->
+  <div class="sys-window" id="sysStatusCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="sys-tag">[ SYSTEM · PLAYER STATUS ]</span>
+      <span class="pill" id="sysJobBadge" style="border-color:rgba(56,189,248,0.4);color:#7dd3fc;">AWAKENED</span>
+    </div>
+    <div class="sys-rank-row">
+      <div class="rank-crest"><b id="sysRankLetter">E</b><small>RANK</small></div>
+      <div style="flex:1;">
+        <div style="font-size:17px;font-weight:850;letter-spacing:0.01em;">RAJ SINGH <span style="font-size:12px;color:#38bdf8;font-weight:750;" id="sysLevelTag">LVL 1</span></div>
+        <div class="sub" id="sysTitleLine">Title: Weakest Challenger · Streak 0d</div>
+        <div class="sys-xp-track"><div class="sys-xp-fill" id="sysXpBar" style="width:5%"></div></div>
+        <div class="sub" style="margin-top:5px;display:flex;justify-content:space-between;">
+          <span id="sysXpText">0 / 500 XP</span>
+          <span id="sysNextRankText">Next: D-Rank</span>
+        </div>
+      </div>
+    </div>
+    <div class="sys-stats-grid">
+      <div class="sys-stat-box"><small>STR</small><b id="statSTR">10</b><div class="sys-stat-mini"><span id="barSTR" style="width:10%"></span></div></div>
+      <div class="sys-stat-box"><small>VIT</small><b id="statVIT">10</b><div class="sys-stat-mini"><span id="barVIT" style="width:10%"></span></div></div>
+      <div class="sys-stat-box"><small>INT</small><b id="statINT">10</b><div class="sys-stat-mini"><span id="barINT" style="width:10%"></span></div></div>
+      <div class="sys-stat-box"><small>SEN</small><b id="statSEN">10</b><div class="sys-stat-mini"><span id="barSEN" style="width:10%"></span></div></div>
+      <div class="sys-stat-box"><small>AGI</small><b id="statAGI">10</b><div class="sys-stat-mini"><span id="barAGI" style="width:10%"></span></div></div>
+    </div>
+  </div>
+
+  <!-- 2. PENALTY ZONE (SHOWN WHEN ACTIVE OR EVALUATED) -->
+  <div class="sys-window penalty-active" id="sysPenaltyCard" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <span class="sys-tag crimson">[ WARNING · PENALTY ZONE ACTIVE ]</span>
+      <span class="pill" style="border-color:rgba(251,113,133,0.5);color:#fda4af;" id="sysPenaltyCount">0 Owed</span>
+    </div>
+    <div class="sub" style="margin-top:6px;color:#fecdd3;">Unfinished targets from yesterday triggered a +20% shortfall tax. Clear every penalty below to unlock full Rank XP.</div>
+    <div id="sysPenaltyList" style="margin-top:8px;"></div>
+  </div>
+
+  <!-- 3. DAILY QUEST WINDOW (PARTIAL PROGRESS) -->
+  <div class="sys-window">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="sys-tag">[ DAILY QUEST · STRENGTH TRAINING ]</span>
+        <div style="font-size:14.5px;font-weight:800;margin-top:3px;">Preparing to Become Unstoppable</div>
+      </div>
+      <span class="pill" id="sysQuestPctPill" style="border-color:rgba(56,189,248,0.45);color:#38bdf8;">0%</span>
+    </div>
+    <div class="sub" style="margin-top:4px;">Partial reps earn proportional XP. Complete 100% before midnight to avoid the Penalty Zone.</div>
+
+    <div id="sysDailyQuestsHost"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="sub">Wake Target:</span>
+        <input type="time" id="sysWakeTargetInput" value="06:00" style="width:auto;padding:5px 8px;font-size:12px;min-height:32px;" onchange="sysSetWakeTarget(this.value)" />
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="qbtn gold" onclick="sysLogWakeNow()">Log Wake Now</button>
+        <button class="qbtn crimson" onclick="sysEvaluateYesterday(true)">Check Penalty</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RANK OS AUTO-SYNC TELEMETRY -->
+  <div class="sys-window">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="sys-tag">[ RANK OS · ACADEMIC TELEMETRY ]</span>
+        <div class="sub" id="rankSyncStatus" style="margin-top:3px;">Auto-reads Documents/RankOS_Sync/status.json</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="qbtn" onclick="syncFromRankOS(true)">Sync Now</button>
+        <button class="qbtn gold" onclick="document.getElementById('rankOsImportInput').click()">Import JSON</button>
+        <input type="file" id="rankOsImportInput" accept=".json,application/json" hidden onchange="importRankOsJson(event)" />
+      </div>
+    </div>
+    <div class="grid" style="margin-top:10px;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div class="sys-stat-box"><small>STUDY TODAY</small><b id="rsFocusToday">0h 00m</b></div>
+      <div class="sys-stat-box"><small>TASKS DONE</small><b id="rsTasksDone">0 / 0</b></div>
+      <div class="sys-stat-box"><small>GT AVG NET</small><b id="rsGtNet">--</b></div>
+    </div>
+    <div class="grid" style="margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div class="sys-stat-box"><small>BACKLOG</small><b id="rsBacklog">0</b></div>
+      <div class="sys-stat-box"><small>ANKI DUE</small><b id="rsAnkiDue">0</b></div>
+      <div class="sys-stat-box"><small>EXAM IN</small><b id="rsExamDays">--d</b></div>
+    </div>
+  </div>
+
+  <!-- 5. PHYSIQUE EVOLUTION & DAILY PROGRESS PHOTO -->
+  <div class="sys-window">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="sys-tag">[ PHYSIQUE EVOLUTION · LEAN CUT ]</span>
+        <div class="sub" style="margin-top:3px;">Weight · Waist · 7-Day Gym Overload · Daily Photo</div>
+      </div>
+      <button class="qbtn" onclick="document.getElementById('sysPhysiquePhotoInput').click()">Snap Photo</button>
+      <input type="file" id="sysPhysiquePhotoInput" accept="image/*" capture="environment" hidden onchange="sysSavePhysiquePhoto(event)" />
+    </div>
+    <div class="grid" style="margin-top:10px;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div class="sys-stat-box"><small>WEIGHT</small><b id="sysWeightVal">-- kg</b></div>
+      <div class="sys-stat-box"><small>WAIST</small><b id="sysWaistVal">--</b></div>
+      <div class="sys-stat-box"><small>7D LOAD</small><b id="sysLoadDelta">--</b></div>
+    </div>
+    <div class="physique-grid" id="sysPhysiqueCompare">
+      <div class="physique-slot"><div class="sub" style="padding:24px 6px;">No baseline photo yet.<br/>Tap <b>Snap Photo</b>.</div></div>
+      <div class="physique-slot"><div class="sub" style="padding:24px 6px;">Latest check-in will appear here for side-by-side tracking.</div></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+      <button class="qbtn ok" onclick="sysAskAiPhysique()">AI Progress Analysis</button>
+    </div>
+  </div>
+</section>
+
+<section id="study" class="section" hidden aria-hidden="true">
 <div class="exam-pills" id="examCountdowns"></div><div class="card hero"><div class="eyebrow">FOCUS SESSION</div><div class="timer" id="timerDisplay">00:00:00</div><div class="sub" id="timerStatus">Ready when you are. Choose a subject and start.</div><label>Subject / activity</label><input id="timerSubject" placeholder="e.g. Medicine, Pharmacology, BTR" list="neetSubjectList"><datalist id="neetSubjectList"></datalist><label>Session type</label><div class="study-mode-bar" id="studyModeBar"><button type="button" class="active" data-mode="study" onclick="setStudyMode('study')">Study (First Pass)</button><button type="button" data-mode="revision" onclick="setStudyMode('revision')">Revision</button><button type="button" data-mode="pyq" onclick="setStudyMode('pyq')">PYQ / GT</button></div><label>Focus mode</label><select id="focusPreset" onchange="syncDialFromPreset()"><option value="0" selected>Open Focus · stopwatch</option><option value="25">Pomodoro</option></select><div class="dial-wrap open-hidden" id="dialWrap"><svg class="dial" id="pomodoroDial" viewBox="0 0 200 200" role="slider" aria-label="Pomodoro duration dial" aria-valuemin="15" aria-valuemax="120" aria-valuenow="25" tabindex="0"><circle class="dial-track" cx="100" cy="100" r="78"/><circle class="dial-progress" id="dialProgress" cx="100" cy="100" r="78" stroke-dasharray="490.1" stroke-dashoffset="388"/><circle class="dial-knob" id="dialKnob" cx="178" cy="100" r="9"/><text class="dial-time" id="dialTime" x="100" y="91">25 min</text><text class="dial-caption" x="100" y="116">FOCUS DURATION</text></svg></div><div class="sub" id="focusPresetHint">Rotate the dial in 5-minute steps. Your actual focused time is always saved.</div><div class="actions"><button id="timerStart" onclick="startTimer()">Start</button><button class="secondary" id="timerPause" onclick="pauseTimer()" disabled>Pause</button><button class="secondary" id="timerStop" onclick="stopTimer()" disabled>Stop & save</button></div>
 <small>Timer keeps its place if you switch apps or lock the screen. Only sessions completed with this timer are recorded; missed sessions are not added later.</small></div>
 
@@ -730,7 +1000,7 @@ function renderWeightHistory(dates){let a=db.measurements.filter(x=>(!dates||dat
 
 function toggleHabit(i,on){haptic(10);snapshotTargets(activeDate);let a=dayChecks(activeDate);db.checks[activeDate]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}function habitHTML(id){let el=$(id);if(!el)return;let done=dayChecks(activeDate);el.innerHTML=db.habits.map((h,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${esc(h)}</span></label>`).join('')}function editHabits(){showAppPrompt({title:'Edit daily habits',hint:'Enter up to 10 habits, one per line.',value:db.habits.join('\n'),multiline:true},raw=>{let a=raw.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(a.length){db.habits=a;save();showToast('Habits updated')}})} function resetHabits(){db.checks[activeDate]=[];save()}
 function sleepMinutes(a,b){if(!a||!b)return 0;let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),m=bh*60+bm-(ah*60+am);return m<0?m+1440:m}function updateSleepDuration(){let s=db.sleep[activeDate]||{},a=$('bedtime').value||s.bedtime,b=$('waketime').value||s.waketime,m=sleepMinutes(a,b);$('sleepDuration').textContent=m?`Planned sleep window: ${Math.floor(m/60)}h ${m%60}m`:'Enter bedtime and wake time to see the planned sleep window.'}function saveSleep(){db.sleep[activeDate]={bedtime:$('bedtime').value,waketime:$('waketime').value};$('sleepStatus').textContent='Sleep schedule saved.';save()}function saveDailyPlan(){db.dailyPlans=db.dailyPlans||{};db.restDays=db.restDays||{};db.dailyPlans[activeDate]={...(db.dailyPlans[activeDate]||{}),note:$('planNote').value};db.restDays[activeDate]=$('restDay').checked;$('planStatus').textContent='Note saved for '+formatDate(activeDate)+'.';save()}
-function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v3.6.2-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
+function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v4.0-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
 
 function consistencyDays(){let d=new Date(today()+'T12:00:00'),count=0;for(let i=0;i<366;i++){let k=localDate(d),has=(db.checks[k]||[]).length>0||(db.study||[]).some(x=>x.date===k&&studySeconds(x)>0)||(db.workouts||[]).some(x=>x.date===k);if(!has&&!(db.restDays||{})[k])break;count++;d.setDate(d.getDate()-1)}return count}
 function renderLifestyleMeta(){if($('consistencyStreak'))$('consistencyStreak').textContent=consistencyDays()+' days';let t=db.backupMeta?.exportedAt,days=t?Math.floor((Date.now()-new Date(t).getTime())/86400000):null;$('backupReminder').textContent=!t?'No backup recorded yet · export a JSON backup and keep it outside the phone.':days>=7?'Backup reminder · last export was '+days+' days ago. Make a fresh copy.':'Last backup exported '+days+' day(s) ago · keep another copy outside the device.'}
@@ -1689,4 +1959,524 @@ logFoodItemToDate=function(d,item){
 
 // 3.5.1 · App Boot (runs after all const/let/function declarations)
 $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDate').value=today();updateWorkoutDateLabel();$('rangeTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{range=b.dataset.range;$('rangeTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderHistory()}));render();renderFitness();showTab('home');initDial();if(db.timer&&db.timer.runningSince){timerTick=setInterval(renderTimer,1000)}if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+
+
+/* ============================================================================
+   DISCIPLINE OS v4.0 — SOLO LEVELING "THE SYSTEM" + RANK OS AUTO-SYNC ENGINE
+============================================================================ */
+(function initSoloLevelingSystem() {
+  const SYS_KEY = "disciplineOS_system_v4";
+  const PHOTO_DB = "dos_physique_photos_db";
+  const SYNC_PATH = "RankOS_Sync/status.json";
+
+  const RANK_TIERS = [
+    { rank: "E", minXp: 0, title: "Weakest Challenger" },
+    { rank: "D", minXp: 600, title: "Awakened Doctor" },
+    { rank: "C", minXp: 1600, title: "Iron Contender" },
+    { rank: "B", minXp: 3200, title: "Shadow Striker" },
+    { rank: "A", minXp: 5500, title: "Elite Commander" },
+    { rank: "S", minXp: 9000, title: "Shadow Monarch" }
+  ];
+
+  function defaultSys() {
+    return {
+      xp: 0,
+      streak: 0,
+      lastEvaluatedDate: null,
+      wakeTarget: "06:00",
+      daily: {}, // { [date]: { pushups, pullups, squats, crunches, runKmManual, wakeActual, completedBannerShown } }
+      penalties: [], // [{ id, label, done, date }]
+      rankSync: {
+        updatedAt: null,
+        focusMinToday: 0,
+        tasksDone: 0,
+        tasksTotal: 0,
+        backlog: 0,
+        gtAvgNet: null,
+        ankiDue: 0,
+        examDays: null
+      }
+    };
+  }
+
+  let sys;
+  try { sys = Object.assign(defaultSys(), JSON.parse(localStorage.getItem(SYS_KEY) || "null") || {}); }
+  catch (e) { sys = defaultSys(); }
+  if (!sys.daily) sys.daily = {};
+  if (!Array.isArray(sys.penalties)) sys.penalties = [];
+  if (!sys.rankSync) sys.rankSync = defaultSys().rankSync;
+
+  function saveSys() {
+    try { localStorage.setItem(SYS_KEY, JSON.stringify(sys)); } catch (e) {}
+  }
+
+  let bannerTimer = null;
+  function showSysBanner(tag, text, isPenalty = false) {
+    const el = document.getElementById("sysBanner");
+    if (!el) return;
+    document.getElementById("sysBannerTag").textContent = tag;
+    document.getElementById("sysBannerTag").className = "sys-tag" + (isPenalty ? " crimson" : "");
+    document.getElementById("sysBannerText").textContent = text;
+    el.className = "sys-banner show" + (isPenalty ? " penalty" : "");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function getDayLog(d) {
+    if (!sys.daily[d]) {
+      sys.daily[d] = { pushups: 0, pullups: 0, squats: 0, crunches: 0, runKmManual: 0, wakeActual: "", completedBannerShown: false };
+    }
+    return sys.daily[d];
+  }
+
+  function getHealthRunKm(d) {
+    const act = (typeof db !== "undefined" && db.activities && db.activities[d]) ? db.activities[d] : {};
+    const dist = Number(act.distance) || 0;
+    const stepsKm = (Number(act.steps) || 0) * 0.00076;
+    return Math.max(dist, stepsKm);
+  }
+
+  function getDayWater(d) {
+    const val = (typeof db !== "undefined" && db.water && db.water[d]) ? Number(db.water[d]) : 0;
+    const goal = (typeof db !== "undefined" && db.waterTarget) ? Number(db.waterTarget) : 3000;
+    return { val, goal: Math.max(500, goal) };
+  }
+
+  function getEffectiveRunKm(d) {
+    const log = getDayLog(d);
+    return Math.max(Number(log.runKmManual) || 0, getHealthRunKm(d));
+  }
+
+  function getQuestItems(d) {
+    const log = getDayLog(d);
+    const runKm = getEffectiveRunKm(d);
+    const water = getDayWater(d);
+    const wakeOk = log.wakeActual && log.wakeActual <= (sys.wakeTarget || "06:00");
+    return [
+      { key: "pushups", name: "Pushups", cur: log.pushups, target: 50, unit: "reps", step1: 10, step2: 25 },
+      { key: "pullups", name: "Pull-ups", cur: log.pullups, target: 50, unit: "reps", step1: 5, step2: 10 },
+      { key: "squats", name: "Squats", cur: log.squats, target: 50, unit: "reps", step1: 10, step2: 25 },
+      { key: "crunches", name: "Ab Crunches", cur: log.crunches, target: 50, unit: "reps", step1: 10, step2: 25 },
+      { key: "runKm", name: "Run / Walk (Health Connect + Manual)", cur: Number(runKm.toFixed(2)), target: 5.0, unit: "km", step1: 0.5, step2: 1.0 },
+      { key: "water", name: "Hydration", cur: Number((water.val / 1000).toFixed(2)), target: Number((water.goal / 1000).toFixed(1)), unit: "L", step1: 250, step2: 500 },
+      { key: "wake", name: `Wake-Up Discipline (≤ ${sys.wakeTarget || "06:00"})`, cur: wakeOk ? 1 : 0, target: 1, unit: log.wakeActual ? `Logged ${log.wakeActual}` : "Not logged", isWake: true }
+    ];
+  }
+
+  function computeDayQuestPct(d) {
+    const items = getQuestItems(d);
+    const sum = items.reduce((a, q) => a + Math.min(1, (Number(q.cur) || 0) / Math.max(0.01, q.target)), 0);
+    return Math.round((sum / items.length) * 100);
+  }
+
+  function computeStatsAndRank() {
+    const t = today();
+    const qPct = computeDayQuestPct(t);
+    const rs = sys.rankSync || {};
+    const workouts7d = (typeof db !== "undefined" && Array.isArray(db.workouts))
+      ? db.workouts.filter(w => w.date >= localDate(new Date(Date.now() - 6 * 86400000))).length : 0;
+    const totalDaysActive = Object.keys(sys.daily).length;
+    const log = getDayLog(t);
+    const repRatio = Math.min(1, (log.pushups + log.pullups + log.squats + log.crunches) / 200);
+    const water = getDayWater(t);
+    const runRatio = Math.min(1, getEffectiveRunKm(t) / 5);
+
+    const STR = Math.min(99, Math.round(12 + workouts7d * 7 + repRatio * 22 + totalDaysActive * 0.8));
+    const VIT = Math.min(99, Math.round(12 + runRatio * 20 + Math.min(1, water.val / water.goal) * 16 + sys.streak * 1.5));
+    const INT = Math.min(99, Math.round(12 + Math.min(45, (Number(rs.focusMinToday) || 0) / 8) + (Number(rs.tasksDone) || 0) * 3));
+    const SEN = Math.min(99, Math.round(12 + (rs.gtAvgNet ? Math.max(0, Math.min(50, Number(rs.gtAvgNet) / 14)) : 8) + (rs.ankiDue === 0 ? 12 : 0)));
+    const AGI = Math.min(99, Math.round(12 + (qPct * 0.35) + (rs.backlog === 0 ? 14 : Math.max(0, 10 - (rs.backlog || 0) * 2)) + sys.streak * 1.2));
+
+    // Dynamic XP = stored XP + today's proportional quest XP
+    const todayXp = Math.round(qPct * 1.5 + Math.min(80, (Number(rs.focusMinToday) || 0) * 0.25));
+    const activePenalties = sys.penalties.filter(p => !p.done).length;
+    const totalXp = Math.max(0, Math.round((sys.xp || 0) + todayXp));
+    const level = Math.max(1, Math.floor(totalXp / 250) + 1);
+
+    let tier = RANK_TIERS[0], nextTier = RANK_TIERS[1];
+    for (let i = 0; i < RANK_TIERS.length; i++) {
+      if (totalXp >= RANK_TIERS[i].minXp) {
+        tier = RANK_TIERS[i];
+        nextTier = RANK_TIERS[i + 1] || null;
+      }
+    }
+    const baseXp = tier.minXp;
+    const spanXp = nextTier ? (nextTier.minXp - baseXp) : 1000;
+    const xpPct = nextTier ? Math.min(100, Math.round(((totalXp - baseXp) / spanXp) * 100)) : 100;
+
+    return { STR, VIT, INT, SEN, AGI, totalXp, level, tier, nextTier, xpPct, qPct, activePenalties };
+  }
+
+  window.sysIncrementQuest = function (key, delta) {
+    haptic(10);
+    const t = today();
+    const log = getDayLog(t);
+    if (key === "water") {
+      if (typeof addWater === "function") addWater(delta);
+      else {
+        if (!db.water) db.water = {};
+        db.water[t] = (Number(db.water[t]) || 0) + delta;
+        save();
+      }
+    } else if (key === "runKm") {
+      log.runKmManual = Number((Math.max(getEffectiveRunKm(t), Number(log.runKmManual) || 0) + delta).toFixed(2));
+    } else {
+      log[key] = Math.max(0, (Number(log[key]) || 0) + delta);
+    }
+    const pct = computeDayQuestPct(t);
+    if (pct >= 100 && !log.completedBannerShown) {
+      log.completedBannerShown = true;
+      sys.xp = (sys.xp || 0) + 150;
+      sys.streak = (sys.streak || 0) + 1;
+      showSysBanner("[ DAILY QUEST COMPLETE ]", "+150 XP Awarded · Streak " + sys.streak + "d · Status Recovery Unlocked!");
+    }
+    saveSys();
+    renderSystem();
+  };
+
+  window.sysPromptQuest = function (key, label) {
+    const t = today();
+    const log = getDayLog(t);
+    const cur = key === "runKm" ? getEffectiveRunKm(t) : (log[key] || 0);
+    const val = prompt(`Set today's ${label}:`, String(cur));
+    if (val === null) return;
+    const num = Math.max(0, Number(val));
+    if (Number.isNaN(num)) return;
+    if (key === "runKm") log.runKmManual = Number(num.toFixed(2));
+    else log[key] = Math.round(num);
+    saveSys(); renderSystem();
+  };
+
+  window.sysSetWakeTarget = function (val) {
+    sys.wakeTarget = val || "06:00";
+    saveSys(); renderSystem();
+  };
+
+  window.sysLogWakeNow = function () {
+    haptic(12);
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    const log = getDayLog(today());
+    log.wakeActual = hhmm;
+    const onTime = hhmm <= (sys.wakeTarget || "06:00");
+    showSysBanner("[ WAKE-UP LOGGED ]", onTime ? `Woke at ${hhmm} (On Target!) · +AGI` : `Woke at ${hhmm} (Target ${sys.wakeTarget})`, !onTime);
+    saveSys(); renderSystem();
+  };
+
+  window.sysEvaluateYesterday = function (manual = false) {
+    const yDate = localDate(new Date(Date.now() - 86400000));
+    if (!manual && sys.lastEvaluatedDate === today()) return;
+    sys.lastEvaluatedDate = today();
+
+    const yLog = sys.daily[yDate];
+    const newPenalties = [];
+    if (yLog) {
+      [["pushups", "Pushups", 50], ["pullups", "Pull-ups", 50], ["squats", "Squats", 50], ["crunches", "Ab Crunches", 50]].forEach(([k, name, target]) => {
+        const miss = Math.max(0, target - (Number(yLog[k]) || 0));
+        if (miss > 0) {
+          const taxed = Math.ceil(miss * 1.2);
+          newPenalties.push({ id: "pen_" + k + "_" + today(), label: `Penalty Tax: ${taxed} extra ${name} (+20% shortfall)`, done: false, date: today() });
+        }
+      });
+      const yKm = getEffectiveRunKm(yDate);
+      if (yKm < 5.0) {
+        newPenalties.push({ id: "pen_run_" + today(), label: `Cardio Penalty: +15 min extra incline treadmill walk`, done: false, date: today() });
+      }
+    }
+    if ((sys.rankSync?.backlog || 0) > 0) {
+      newPenalties.push({ id: "pen_rs_" + today(), label: `Rank OS Backlog Tax: +30 Reflex PYQs before leisure`, done: false, date: today() });
+    }
+
+    if (newPenalties.length) {
+      const existingIds = new Set(sys.penalties.map(p => p.id));
+      newPenalties.forEach(p => { if (!existingIds.has(p.id)) sys.penalties.push(p); });
+      showSysBanner("[ PENALTY ZONE TRIGGERED ]", `${newPenalties.length} penalty objective(s) issued for today.`, true);
+    } else if (manual) {
+      showSysBanner("[ SYSTEM CHECK CLEAN ]", "Zero penalties owed. Maintain execution.");
+    }
+    saveSys(); renderSystem();
+  };
+
+  window.sysTogglePenalty = function (id) {
+    haptic(10);
+    const p = sys.penalties.find(x => x.id === id);
+    if (!p) return;
+    p.done = !p.done;
+    const left = sys.penalties.filter(x => !x.done).length;
+    if (left === 0) {
+      sys.xp = (sys.xp || 0) + 50;
+      sys.penalties = [];
+      showSysBanner("[ PENALTY CLEARED ]", "Penalty Zone survived! +50 Resilience XP · Rank progression unlocked.");
+    }
+    saveSys(); renderSystem();
+  };
+
+  /* ---- RANK OS AUTO-SYNC (Capacitor Filesystem + JSON Fallback) ---- */
+  function applyRankOsPayload(data, sourceLabel) {
+    if (!data || typeof data !== "object") return false;
+    // Support both compact status.json AND full Rank OS backup JSON
+    if (Array.isArray(data.tasks) && Array.isArray(data.subjects)) {
+      const t = today();
+      const todayTasks = data.tasks.filter(x => x.date === t && !x.backlog);
+      const done = todayTasks.filter(x => x.done).length;
+      const backlog = data.tasks.filter(x => !x.done && (x.backlog || x.date < t)).length;
+      const focusSec = (data.focusLogs || []).filter(f => f.date === t).reduce((a, b) => a + (Number(b.sec) || 0), 0);
+      const gts = data.gts || [];
+      const avgNet = gts.length ? Number((gts.reduce((a, b) => a + Number(b.net || 0), 0) / gts.length).toFixed(1)) : null;
+      const ankiDue = (data.vault || []).filter(v => !v.dueDate || v.dueDate <= t).length;
+      const targetExam = data.inicetDate || data.neetDate;
+      const examDays = targetExam ? Math.max(0, Math.round((new Date(targetExam + "T12:00:00") - new Date(t + "T12:00:00")) / 86400000)) : null;
+      sys.rankSync = {
+        updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        focusMinToday: Math.round(focusSec / 60),
+        tasksDone: done, tasksTotal: todayTasks.length, backlog, gtAvgNet: avgNet, ankiDue, examDays
+      };
+    } else if (data.focusMinToday !== undefined || data.tasksDone !== undefined) {
+      sys.rankSync = Object.assign(defaultSys().rankSync, data, {
+        updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+    } else return false;
+
+    saveSys(); renderSystem();
+    if (sourceLabel) showSysBanner("[ RANK OS SYNCED ]", `${sourceLabel} · ${sys.rankSync.focusMinToday}m study · ${sys.rankSync.tasksDone}/${sys.rankSync.tasksTotal} tasks`);
+    return true;
+  }
+
+  window.syncFromRankOS = async function (showAlert = false) {
+    try {
+      const fs = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+      if (!fs) {
+        if (showAlert) showSysBanner("[ MANUAL SYNC MODE ]", "On browser/non-native, tap Import JSON to load Rank OS data.");
+        return;
+      }
+      const res = await fs.readFile({ path: SYNC_PATH, directory: "DOCUMENTS", encoding: "utf8" });
+      if (res && res.data) {
+        const parsed = JSON.parse(res.data);
+        applyRankOsPayload(parsed, showAlert ? "Auto-Synced from Rank OS" : "");
+      }
+    } catch (e) {
+      if (showAlert) showSysBanner("[ SYNC FILE NOT FOUND ]", "Open Rank OS v2.0.1 once to generate Documents/RankOS_Sync/status.json, or tap Import JSON.");
+    }
+  };
+
+  window.importRankOsJson = function (e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const parsed = JSON.parse(r.result);
+        if (!applyRankOsPayload(parsed, "Imported Rank OS JSON")) showToast("Unrecognized Rank OS JSON file", true);
+      } catch (err) { showToast("Invalid JSON file", true); }
+    };
+    r.readAsText(file);
+    e.target.value = "";
+  };
+
+  /* ---- DAILY PHYSIQUE PHOTO (INDEXEDDB) ---- */
+  function openPhotoDb() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open(PHOTO_DB, 1);
+      req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains("photos")) e.target.result.createObjectStore("photos", { keyPath: "date" }); };
+      req.onsuccess = e => res(e.target.result);
+      req.onerror = e => rej(e.target.error);
+    });
+  }
+
+  window.sysSavePhysiquePhoto = function (e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = async () => {
+        const maxD = 680;
+        let w = img.width, h = img.height;
+        if (w > maxD || h > maxD) { const ratio = Math.min(maxD / w, maxD / h); w = Math.round(w * ratio); h = Math.round(h * ratio); }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        const dataUrl = c.toDataURL("image/jpeg", 0.72);
+        const latestM = (typeof db !== "undefined" && db.measurements && db.measurements.length) ? db.measurements[db.measurements.length - 1] : {};
+        try {
+          const pdb = await openPhotoDb();
+          await new Promise((res, rej) => {
+            const tx = pdb.transaction("photos", "readwrite");
+            tx.objectStore("photos").put({ date: today(), img: dataUrl, weight: latestM.weight || null, waist: latestM.waist || null });
+            tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+          });
+          showSysBanner("[ PHYSIQUE CHECK-IN LOGGED ]", "Daily progress photo stored securely offline.");
+          renderPhysiquePhotos();
+        } catch (err) { showToast("Could not save photo", true); }
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
+
+  async function renderPhysiquePhotos() {
+    const host = document.getElementById("sysPhysiqueCompare");
+    if (!host) return;
+    try {
+      const pdb = await openPhotoDb();
+      const all = await new Promise((res, rej) => {
+        const req = pdb.transaction("photos", "readonly").objectStore("photos").getAll();
+        req.onsuccess = () => res((req.result || []).sort((a, b) => a.date.localeCompare(b.date)));
+        req.onerror = () => rej(req.error);
+      });
+      if (!all.length) return;
+      const first = all[0], latest = all[all.length - 1];
+      const slot = (item, label) => `<div class="physique-slot"><img src="${item.img}" alt="${label}" /><div style="font-size:11px;font-weight:750;">${label} · ${item.date}</div><div class="sub">${item.weight ? item.weight + " kg" : ""}${item.waist ? " · " + item.waist + " waist" : ""}</div></div>`;
+      host.innerHTML = all.length === 1
+        ? slot(first, "Baseline") + '<div class="physique-slot"><div class="sub" style="padding:36px 6px;">Snap another photo on a later day to unlock side-by-side comparison.</div></div>'
+        : slot(first, "Baseline") + slot(latest, "Latest");
+    } catch (e) {}
+  }
+
+  window.sysAskAiPhysique = function () {
+    const m = (typeof db !== "undefined" && Array.isArray(db.measurements)) ? db.measurements : [];
+    const latest = m[m.length - 1] || {};
+    const first = m[0] || {};
+    if (typeof openAiDrawer === "function") openAiDrawer();
+    const inp = document.getElementById("aiInput");
+    if (inp) {
+      inp.value = `Analyze my lean-cut physique progress: Start weight ${first.weight || "N/A"} kg / waist ${first.waist || "N/A"} → Current weight ${latest.weight || "N/A"} kg / waist ${latest.waist || "N/A"}. Suggest 2 concrete adjustments for my 50-rep Daily Quest + gym overload + waist trim.`;
+    }
+  };
+
+  /* ---- MASTER SYSTEM RENDERER ---- */
+  window.renderSystem = function () {
+    const t = today();
+    const st = computeStatsAndRank();
+    const rs = sys.rankSync || {};
+
+    // Home top strip
+    if ($("homeRankLetter")) $("homeRankLetter").textContent = st.tier.rank;
+    if ($("homeSysTitle")) $("homeSysTitle").textContent = `THE SYSTEM · LVL ${st.level} · ${st.tier.title.toUpperCase()}`;
+    if ($("homeSysQuestLine")) $("homeSysQuestLine").textContent = `Daily Quest: ${st.qPct}% · Streak ${sys.streak || 0}d`;
+    if ($("homeSysPenaltyLine")) {
+      $("homeSysPenaltyLine").textContent = st.activePenalties
+        ? `⚠ ${st.activePenalties} Penalty objective(s) active ›`
+        : "Status optimal · Tap to open Quest Window ›";
+      $("homeSysPenaltyLine").style.color = st.activePenalties ? "#fb7185" : "";
+    }
+    if ($("homeSysXpPill")) $("homeSysXpPill").textContent = `${st.totalXp} XP`;
+
+    // Home Rank OS Sync Card
+    const fMin = Number(rs.focusMinToday) || 0;
+    if ($("homeRankSyncVal")) $("homeRankSyncVal").textContent = `${Math.floor(fMin / 60)}h ${String(fMin % 60).padStart(2, "0")}m`;
+    if ($("homeRankSyncMeta")) $("homeRankSyncMeta").textContent = `Tasks ${rs.tasksDone || 0}/${rs.tasksTotal || 0} · GT ${rs.gtAvgNet !== null && rs.gtAvgNet !== undefined ? rs.gtAvgNet : "--"}`;
+    if ($("homeRankSyncBar")) $("homeRankSyncBar").style.width = `${Math.min(100, Math.round((fMin / 360) * 100))}%`;
+    if ($("homeRankSyncSub")) $("homeRankSyncSub").textContent = rs.updatedAt ? `Synced ${rs.updatedAt} · Backlog ${rs.backlog || 0}` : "Tap System to sync Rank OS";
+
+    // System Tab Status Card
+    if ($("sysRankLetter")) $("sysRankLetter").textContent = st.tier.rank;
+    if ($("sysLevelTag")) $("sysLevelTag").textContent = `LVL ${st.level}`;
+    if ($("sysTitleLine")) $("sysTitleLine").textContent = `Title: ${st.tier.title} · Streak ${sys.streak || 0}d`;
+    if ($("sysXpBar")) $("sysXpBar").style.width = `${st.xpPct}%`;
+    if ($("sysXpText")) $("sysXpText").textContent = `${st.totalXp} XP`;
+    if ($("sysNextRankText")) $("sysNextRankText").textContent = st.nextTier ? `Next: ${st.nextTier.rank}-Rank (${st.nextTier.minXp} XP)` : "MAX RANK ACHIEVED";
+    if ($("sysJobBadge")) {
+      const jobActive = rs.examDays !== null && rs.examDays <= 30;
+      $("sysJobBadge").textContent = jobActive ? `JOB CHANGE · ${rs.examDays}D` : `${st.tier.rank}-RANK HUNTER`;
+    }
+
+    [["STR", st.STR], ["VIT", st.VIT], ["INT", st.INT], ["SEN", st.SEN], ["AGI", st.AGI]].forEach(([k, v]) => {
+      if ($("stat" + k)) $("stat" + k).textContent = String(v);
+      if ($("bar" + k)) $("bar" + k).style.width = `${Math.min(100, v)}%`;
+    });
+
+    // Penalty Card
+    const penCard = $("sysPenaltyCard");
+    const openPen = sys.penalties.filter(p => !p.done);
+    if (penCard) {
+      penCard.style.display = openPen.length ? "block" : "none";
+      if ($("sysPenaltyCount")) $("sysPenaltyCount").textContent = `${openPen.length} Owed`;
+      if ($("sysPenaltyList")) {
+        $("sysPenaltyList").innerHTML = openPen.map(p =>
+          `<div class="quest-row" style="border-color:rgba(251,113,133,0.35);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:12.5px;font-weight:700;color:#ffe4e6;">${p.label}</span>
+            <button class="qbtn ok" onclick="sysTogglePenalty('${p.id}')">Clear</button>
+          </div>`
+        ).join("");
+      }
+    }
+
+    // Daily Quest Rows
+    if ($("sysQuestPctPill")) $("sysQuestPctPill").textContent = `${st.qPct}%`;
+    if ($("sysWakeTargetInput")) $("sysWakeTargetInput").value = sys.wakeTarget || "06:00";
+    const qHost = $("sysDailyQuestsHost");
+    if (qHost) {
+      const items = getQuestItems(t);
+      qHost.innerHTML = items.map(q => {
+        const pct = Math.min(100, Math.round(((Number(q.cur) || 0) / Math.max(0.01, q.target)) * 100));
+        const done = pct >= 100;
+        const valTxt = q.isWake ? q.unit : `${q.cur} / ${q.target} ${q.unit}`;
+        const btns = q.isWake
+          ? `<button class="qbtn gold" onclick="sysLogWakeNow()">Log Wake Now</button>`
+          : (q.key === "water"
+            ? `<button class="qbtn" onclick="sysIncrementQuest('water',250)">+250 ml</button><button class="qbtn" onclick="sysIncrementQuest('water',500)">+500 ml</button>`
+            : `<button class="qbtn" onclick="sysIncrementQuest('${q.key}',${q.step1})">+${q.step1}</button><button class="qbtn" onclick="sysIncrementQuest('${q.key}',${q.step2})">+${q.step2}</button><button class="qbtn gold" onclick="sysPromptQuest('${q.key}','${q.name}')">Set</button>`);
+        return `<div class="quest-row ${done ? "done" : ""}">
+          <div class="quest-top"><span class="quest-name">${done ? "✓ " : ""}${q.name}</span><span class="quest-val">${valTxt}</span></div>
+          <div class="quest-bar"><span style="width:${pct}%"></span></div>
+          <div class="quest-actions">${btns}</div>
+        </div>`;
+      }).join("");
+    }
+
+    // Rank OS Telemetry Grid
+    if ($("rsFocusToday")) $("rsFocusToday").textContent = `${Math.floor(fMin / 60)}h ${String(fMin % 60).padStart(2, "0")}m`;
+    if ($("rsTasksDone")) $("rsTasksDone").textContent = `${rs.tasksDone || 0} / ${rs.tasksTotal || 0}`;
+    if ($("rsGtNet")) $("rsGtNet").textContent = rs.gtAvgNet !== null && rs.gtAvgNet !== undefined ? String(rs.gtAvgNet) : "--";
+    if ($("rsBacklog")) $("rsBacklog").textContent = String(rs.backlog || 0);
+    if ($("rsAnkiDue")) $("rsAnkiDue").textContent = String(rs.ankiDue || 0);
+    if ($("rsExamDays")) $("rsExamDays").textContent = rs.examDays !== null && rs.examDays !== undefined ? `${rs.examDays}d` : "--d";
+    if ($("rankSyncStatus")) $("rankSyncStatus").textContent = rs.updatedAt ? `Last synced at ${rs.updatedAt}` : "Auto-reads Documents/RankOS_Sync/status.json";
+
+    // Physique Metrics & 7d Overload
+    const meas = (typeof db !== "undefined" && Array.isArray(db.measurements)) ? db.measurements : [];
+    const latestW = [...meas].reverse().find(x => x.weight != null);
+    const latestWaist = [...meas].reverse().find(x => x.waist != null);
+    if ($("sysWeightVal")) $("sysWeightVal").textContent = latestW ? `${latestW.weight} kg` : "-- kg";
+    if ($("sysWaistVal")) $("sysWaistVal").textContent = latestWaist ? `${latestWaist.waist}` : "--";
+
+    if ($("sysLoadDelta") && typeof db !== "undefined" && Array.isArray(db.workouts) && typeof workoutVolume === "function") {
+      const cut7 = localDate(new Date(Date.now() - 6 * 86400000));
+      const cut14 = localDate(new Date(Date.now() - 13 * 86400000));
+      const volNow = db.workouts.filter(w => w.date >= cut7).reduce((a, w) => a + workoutVolume(w), 0);
+      const volPrev = db.workouts.filter(w => w.date >= cut14 && w.date < cut7).reduce((a, w) => a + workoutVolume(w), 0);
+      $("sysLoadDelta").textContent = volNow ? (volPrev ? `${volNow >= volPrev ? "+" : ""}${Math.round(((volNow - volPrev) / volPrev) * 100)}%` : `${Math.round(volNow / 1000)}k`) : "--";
+    }
+    renderPhysiquePhotos();
+  };
+
+  // Hook into Discipline OS render() & showTab() cleanly
+  const _origRender = window.render;
+  if (typeof _origRender === "function") {
+    window.render = function () {
+      _origRender.apply(this, arguments);
+      try { renderSystem(); } catch (e) {}
+    };
+  }
+  const _origShowTab = window.showTab;
+  if (typeof _origShowTab === "function") {
+    window.showTab = function (id) {
+      if (id === "study") id = "system";
+      _origShowTab.call(this, id);
+      if (id === "system" || id === "home") {
+        try { renderSystem(); } catch (e) {}
+        if (id === "system") syncFromRankOS(false);
+      }
+    };
+  }
+
+  // Initial boot
+  setTimeout(() => {
+    try { sysEvaluateYesterday(false); } catch (e) {}
+    try { syncFromRankOS(false); } catch (e) {}
+    try { renderSystem(); } catch (e) {}
+  }, 350);
+})();
+
+</script><div class="sys-banner" id="sysBanner"><div class="sys-tag" id="sysBannerTag">[ SYSTEM NOTIFICATION ]</div><div style="font-size:13.5px;font-weight:750;margin-top:4px;color:#f8fafc;" id="sysBannerText"></div></div>
+</body></html>
