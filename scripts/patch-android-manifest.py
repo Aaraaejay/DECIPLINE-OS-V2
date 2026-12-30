@@ -67,5 +67,18 @@ intent_block = """
 if "ACTION_SHOW_PERMISSIONS_RATIONALE" not in content.split("<application", 1)[-1]:
     content = content.replace("</activity>", intent_block + "        </activity>", 1)
 
+
+# 3. Register disciplineos://sync deep-link for instant Rank OS -> Discipline OS sync
+deeplink_intent = """
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="disciplineos" android:host="sync" />
+            </intent-filter>
+"""
+if 'android:scheme="disciplineos"' not in content:
+    content = content.replace("</activity>", deeplink_intent + "        </activity>", 1)
+
 manifest_path.write_text(content, encoding="utf-8")
 print("Patched AndroidManifest.xml with Health Connect core+extended permissions (incl. Respiratory Rate), camera, queries, and rationale intents.")
