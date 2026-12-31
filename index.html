@@ -678,6 +678,121 @@ body[data-page="fitness"] {
 #fitness h2, #fitness h3 { color: #ffe6e2; }
 #fitness .pill { border-color: rgba(255, 94, 77, 0.45); color: #ffb4a8; background: rgba(255, 94, 77, 0.12); }
 
+
+/* ===== DISCIPLINE OS v4.2 · FLOATING DOCK, 5-STAT RADAR & SYSTEM SHOP ===== */
+body {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+}
+.nav {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+  max-width: 560px;
+  margin: 0 auto;
+  border-radius: 22px !important;
+  background: rgba(7, 11, 18, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  padding: 6px 8px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 22px rgba(17, 210, 239, 0.08) !important;
+}
+.nav button {
+  min-height: 50px !important;
+  border-radius: 15px !important;
+  padding: 6px 2px 5px !important;
+}
+.nav button.active::after {
+  top: auto !important;
+  bottom: 2px !important;
+  left: 28% !important;
+  right: 28% !important;
+  height: 2.5px !important;
+  border-radius: 99px !important;
+}
+.ai-fab {
+  bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+}
+.toast {
+  bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+}
+
+/* 5-Stat Holographic Radar */
+.radar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 4px;
+}
+.radar-svg {
+  width: 210px;
+  height: 196px;
+  overflow: visible;
+}
+.radar-grid {
+  fill: none;
+  stroke: rgba(17, 210, 239, 0.18);
+  stroke-width: 1;
+}
+.radar-axis {
+  stroke: rgba(17, 210, 239, 0.16);
+  stroke-width: 1;
+}
+.radar-poly {
+  fill: rgba(17, 210, 239, 0.22);
+  stroke: #11d2ef;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(17, 210, 239, 0.55));
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.radar-dot {
+  fill: #ffffff;
+  stroke: #11d2ef;
+  stroke-width: 2;
+}
+.radar-lbl {
+  fill: #9ec5e0;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+.radar-val {
+  fill: #11d2ef;
+  font-size: 9px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+/* System Shop */
+.gold-pill {
+  white-space: nowrap;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde068;
+  font-size: 11px;
+  font-weight: 850;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.shop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(4, 12, 26, 0.86);
+  border: 1px solid rgba(17, 210, 239, 0.16);
+  border-radius: 13px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.shop-row b { font-size: 13px; color: #f4f8fc; display: block; }
+.shop-row small { font-size: 11px; color: #8cb2cf; }
+
 </style></head><body data-page="home">
 <header><div class="brand"><div class="brand-copy"><div class="eyebrow">PERSONAL COMMAND CENTRE</div><h1>DISCIPLINE OS</h1></div></div><div class="sub" id="todayLine" style="margin:9px 0 0">Build consistency. One day at a time.</div></header>
 <nav class="nav"><button class="active" data-tab="home"><b class="navicon today-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9.5"/></svg></b><span>Today</span></button><button data-tab="system"><b class="navicon" aria-hidden="true" style="filter:drop-shadow(0 0 6px rgba(17,210,239,0.7))"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 9 18 21 6 21 2 9 12 2"/><path d="M12 7v10M8 12h8"/></svg></b><span>System</span></button><button data-tab="fitness"><b class="navicon fitness-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M3.5 9.5v5M9 10v4M15 10v4M18 8v8M20.5 9.5v5M9 12h6"/></svg></b><span>Fitness</span></button><button data-tab="nutrition"><b class="navicon nutrition-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.8-2.5.1-4.5 2.5-5M12 7c2.5-2.2 5.6-1.1 6.8.8 2.4 3.8.1 11.3-3.3 13.5-1.6 1-2.5-.1-3.5-.1s-1.9 1.1-3.5.1C5.1 19.1 2.8 11.6 5.2 7.8 6.4 5.9 9.5 4.8 12 7Z"/><path d="M12 7c-1.2-1.1-2.8-1.4-4.1-1.1"/></svg></b><span>Nutrition</span></button><button data-tab="more"><b class="navicon more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></b><span>More</span></button></nav>
@@ -731,6 +846,9 @@ body[data-page="fitness"] {
         </div>
       </div>
     </div>
+    <div class="radar-wrap">
+      <svg id="sysRadarSvg" class="radar-svg" viewBox="0 0 220 200" aria-label="5-Stat Radar Chart"></svg>
+    </div>
     <div class="sys-stats-grid">
       <div class="sys-stat-box"><small>STR</small><b id="statSTR">10</b><div class="sys-stat-mini"><span id="barSTR" style="width:10%"></span></div></div>
       <div class="sys-stat-box"><small>VIT</small><b id="statVIT">10</b><div class="sys-stat-mini"><span id="barVIT" style="width:10%"></span></div></div>
@@ -780,11 +898,7 @@ body[data-page="fitness"] {
   <div class="sys-window">
     <div class="sys-header-bar">
       <span class="sys-tag">[ RANK OS · TELEMETRY ]</span>
-      <div style="display:flex;gap:6px;">
-        <button class="qbtn" onclick="pasteRankOsCode()">Paste Code</button>
-        <button class="qbtn gold" onclick="document.getElementById('rankOsImportInput').click()">Import JSON</button>
-        <input type="file" id="rankOsImportInput" accept=".json,application/json" hidden onchange="importRankOsJson(event)" />
-      </div>
+      <span class="pill" id="rankSyncPill" style="border-color:rgba(17,210,239,0.4);color:#7dd3fc;">READ-ONLY</span>
     </div>
     <div class="sub" id="rankSyncStatus">Tap <b>Sync to System</b> inside Rank OS v2.0.2 to beam your study data here instantly.</div>
     <div class="grid" style="margin-top:10px;grid-template-columns:repeat(3,1fr);gap:8px;">
@@ -797,6 +911,20 @@ body[data-page="fitness"] {
       <div class="sys-stat-box"><small>ANKI DUE</small><b id="rsAnkiDue">0</b></div>
       <div class="sys-stat-box"><small>EXAM IN</small><b id="rsExamDays">--d</b></div>
     </div>
+  </div>
+
+
+  <!-- 4b. [ SYSTEM SHOP · REAL-WORLD REWARDS ] -->
+  <div class="sys-window">
+    <div class="sys-header-bar">
+      <span class="sys-tag">[ SYSTEM SHOP ]</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="gold-pill" id="sysGoldPill">0 G</span>
+        <button class="qbtn" style="padding:4px 9px;min-height:26px;font-size:10px;" onclick="sysAddCustomShopItem()">+ Item</button>
+      </div>
+    </div>
+    <div class="sub" id="sysShopSub">Earn Gold from Daily Quests &amp; Penalties. Spend it on guilt-free rewards or Streak Shields.</div>
+    <div id="sysShopList"></div>
   </div>
 
   <!-- 5. [ PHYSIQUE EVOLUTION · CAMERA + GALLERY ] -->
@@ -915,7 +1043,21 @@ body[data-page="fitness"] {
 <details class="accordion more-group settings-hub" id="moreSettingsHub"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg> &nbsp; Settings</span><span class="pill">Targets · Health · AI · Backup</span></summary><div class="accordion-body">
 <div class="sub">All app preferences, Health Connect sync controls, AI keys, and backups live here so your daily tabs stay clutter-free.</div>
 <details class="accordion settings-sub" id="settingsTargets"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> &nbsp; Targets</span><span class="pill">All goals in one place</span></summary><div class="accordion-body"><h3>Study</h3><label>Daily focused study target (hours)</label><input id="studyTarget" type="number" min="1" max="16"><button class="secondary" onclick="saveTarget()">Save study target</button><h3 style="margin-top:16px">Fitness</h3><label>Daily step target</label><input id="stepTarget" type="number" min="100" max="100000" step="100" placeholder="10000"><button class="secondary" onclick="saveStepTarget()">Save step target</button><label>Target body weight (kg)</label><input id="goalWeightInput" type="number" step=".1" min="30" max="250"><button class="secondary" onclick="saveWeightGoal()">Save weight goal</button><h3 style="margin-top:16px">Nutrition</h3><div class="grid"><div><label>Calories (kcal)</label><input id="calorieTarget" type="number" value="1720"></div><div><label>Protein (g)</label><input id="proteinTarget" type="number" value="150"></div><div><label>Carbs (g)</label><input id="carbTarget" type="number" value="172"></div><div><label>Fat (g)</label><input id="fatTarget" type="number" value="48"></div></div><label>Daily water target (ml)</label><input id="waterTargetInput" type="number" min="500" max="10000" step="250" value="3000"><button class="secondary" onclick="saveNutritionTargets()">Save nutrition &amp; water targets</button><h3 style="margin-top:16px">Exam Countdowns</h3><div class="grid"><div><label>INI-CET 2027 date</label><input id="inicetDateInput" type="date"></div><div><label>NEET PG 2027 date</label><input id="neetpgDateInput" type="date"></div></div><button class="secondary" onclick="saveExamDates()">Save exam dates</button><h3 style="margin-top:16px">Daily Habits</h3><div class="actions"><button class="secondary" onclick="editHabits()">Edit habit names</button><button class="ghost" onclick="resetHabits()">Reset today's checks</button></div></div></details>
-<details class="accordion settings-sub" id="settingsConnected"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2-2A5 5 0 0 0 12 3.9l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/></svg> &nbsp; Connected Data Sources</span><span class="pill">Integrations</span></summary><div class="accordion-body"><div class="auto-sync-row" id="autoSyncRow" style="display:none;margin-bottom:10px"><label for="autoSyncInterval" style="margin:0;font-size:11px;display:inline-flex;align-items:center;color:#b8d7e4">Auto-sync (while open):</label><select id="autoSyncInterval" onchange="setAutoSyncInterval(this.value)"><option value="30">Every 30 sec</option><option value="60">Every 1 min</option><option value="300">Every 5 min</option><option value="0">Manual only</option></select><span class="compact-caption" id="syncDiagSummary"></span></div><div id="connectedSourcesHost"></div><div class="diag-box" id="healthDiagBox" hidden></div></div></details>
+<details class="accordion settings-sub" id="settingsConnected"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2-2A5 5 0 0 0 12 3.9l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/></svg> &nbsp; Connected Data Sources</span><span class="pill">Integrations</span></summary><div class="accordion-body"><div class="auto-sync-row" id="autoSyncRow" style="display:none;margin-bottom:10px"><label for="autoSyncInterval" style="margin:0;font-size:11px;display:inline-flex;align-items:center;color:#b8d7e4">Auto-sync (while open):</label><select id="autoSyncInterval" onchange="setAutoSyncInterval(this.value)"><option value="30">Every 30 sec</option><option value="60">Every 1 min</option><option value="300">Every 5 min</option><option value="0">Manual only</option></select><span class="compact-caption" id="syncDiagSummary"></span></div><div id="connectedSourcesHost"></div><div class="diag-box" id="healthDiagBox" hidden></div>
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid #233142;">
+  <div class="row" style="margin-bottom:6px;"><b>Rank OS Sync Tools</b><span class="pill">Manual Backup</span></div>
+  <div class="compact-caption" style="margin-bottom:8px;">Normal sync happens in 1 tap from Rank OS. Use these only if you need to paste a sync code or import a Rank OS backup JSON manually.</div>
+  <div class="actions">
+    <button class="secondary" onclick="pasteRankOsCode()">Paste Sync Code</button>
+    <button class="ghost" onclick="document.getElementById('rankOsImportInput').click()">Import Rank OS JSON</button>
+    <input type="file" id="rankOsImportInput" accept=".json,application/json" hidden onchange="importRankOsJson(event)" />
+  </div>
+</div>
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid #233142;">
+  <div class="row"><b>System Chime Audio</b><button class="ghost" id="sysChimeToggleBtn" style="min-height:30px;padding:4px 10px;font-size:11px;" onclick="toggleSysChime()">Sound: ON</button></div>
+  <div class="compact-caption">Subtle electronic chime on Quest Complete, Reward Claim, and Penalty Clear.</div>
+</div>
+</div></details>
 <details class="accordion settings-sub" id="moreAiSettings"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg> &nbsp; Discipline AI</span><span class="pill" id="aiSettingsPill">Not configured</span></summary><div class="accordion-body">
 <div class="sub">Connect your own free-tier <b>Google AI Studio (Gemini API)</b> key so the built-in assistant can answer medical/study questions, estimate calories/macros/micros for homemade foods, and control timers, habits, and logs. Your key stays strictly on this phone and is excluded from exported JSON backups.</div>
 <label for="aiApiKeyInput">Gemini API Key</label><input id="aiApiKeyInput" type="password" placeholder="Paste key from aistudio.google.com">
@@ -926,7 +1068,7 @@ body[data-page="fitness"] {
 <details class="accordion settings-sub" id="settingsBackup"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> &nbsp; Backup &amp; Data</span><span class="pill">Local storage</span></summary><div class="accordion-body"><p class="sub">All records are stored locally on this device. Export backups regularly and keep a copy somewhere safe. Importing a backup replaces the current records.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><p class="sub">No account, subscription or internet connection is required after installation.</p><button class="danger" onclick="clearAll()">Delete all app data</button></div></details>
 </div></details>
 </section>
-<footer>DISCIPLINE OS 4.1 · THE SYSTEM · LOCAL-FIRST</footer></main>
+<footer>DISCIPLINE OS 4.2 · THE SYSTEM · LOCAL-FIRST</footer></main>
 <div id="appConfirm" hidden style="position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:22px" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" onclick="if(event.target===this)closeAppConfirm()"><div style="width:min(100%,360px);background:#151a20;border:1px solid #39444e;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009"><div id="appConfirmTitle" style="font-size:16px;font-weight:800;margin-bottom:8px">Discipline OS</div><div id="appConfirmMessage" class="sub" style="font-size:13px;margin-bottom:18px">Are you sure?</div><div class="actions" style="justify-content:flex-end"><button class="secondary" onclick="closeAppConfirm()">Cancel</button><button id="appConfirmOk" class="danger" onclick="acceptAppConfirm()">Delete</button></div></div></div>
 
 <div id="appToast" class="toast" role="status" aria-live="polite"></div>
@@ -1085,7 +1227,7 @@ function renderWeightHistory(dates){let a=db.measurements.filter(x=>(!dates||dat
 
 function toggleHabit(i,on){haptic(10);snapshotTargets(activeDate);let a=dayChecks(activeDate);db.checks[activeDate]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}function habitHTML(id){let el=$(id);if(!el)return;let done=dayChecks(activeDate);el.innerHTML=db.habits.map((h,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${esc(h)}</span></label>`).join('')}function editHabits(){showAppPrompt({title:'Edit daily habits',hint:'Enter up to 10 habits, one per line.',value:db.habits.join('\n'),multiline:true},raw=>{let a=raw.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(a.length){db.habits=a;save();showToast('Habits updated')}})} function resetHabits(){db.checks[activeDate]=[];save()}
 function sleepMinutes(a,b){if(!a||!b)return 0;let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),m=bh*60+bm-(ah*60+am);return m<0?m+1440:m}function updateSleepDuration(){let s=db.sleep[activeDate]||{},a=$('bedtime').value||s.bedtime,b=$('waketime').value||s.waketime,m=sleepMinutes(a,b);$('sleepDuration').textContent=m?`Planned sleep window: ${Math.floor(m/60)}h ${m%60}m`:'Enter bedtime and wake time to see the planned sleep window.'}function saveSleep(){db.sleep[activeDate]={bedtime:$('bedtime').value,waketime:$('waketime').value};$('sleepStatus').textContent='Sleep schedule saved.';save()}function saveDailyPlan(){db.dailyPlans=db.dailyPlans||{};db.restDays=db.restDays||{};db.dailyPlans[activeDate]={...(db.dailyPlans[activeDate]||{}),note:$('planNote').value};db.restDays[activeDate]=$('restDay').checked;$('planStatus').textContent='Note saved for '+formatDate(activeDate)+'.';save()}
-function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v4.1-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
+function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v4.2-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
 
 function consistencyDays(){let d=new Date(today()+'T12:00:00'),count=0;for(let i=0;i<366;i++){let k=localDate(d),has=(db.checks[k]||[]).length>0||(db.study||[]).some(x=>x.date===k&&studySeconds(x)>0)||(db.workouts||[]).some(x=>x.date===k);if(!has&&!(db.restDays||{})[k])break;count++;d.setDate(d.getDate()-1)}return count}
 function renderLifestyleMeta(){if($('consistencyStreak'))$('consistencyStreak').textContent=consistencyDays()+' days';let t=db.backupMeta?.exportedAt,days=t?Math.floor((Date.now()-new Date(t).getTime())/86400000):null;$('backupReminder').textContent=!t?'No backup recorded yet · export a JSON backup and keep it outside the phone.':days>=7?'Backup reminder · last export was '+days+' days ago. Make a fresh copy.':'Last backup exported '+days+' day(s) ago · keep another copy outside the device.'}
@@ -2072,10 +2214,17 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
     { id: "wake", name: "Wake-Up Discipline", target: 1, unit: "wake", kind: "wake" }
   ];
 
+  const DEFAULT_SHOP = [
+    { id: "sh_movie", name: "Guilt-Free Movie / Anime Night", cost: 300, desc: "2 hours zero-guilt unwind" },
+    { id: "sh_cheat", name: "Planned Cheat Meal Token", cost: 500, desc: "1 controlled refeed meal" },
+    { id: "sh_shield", name: "Status Recovery (Rest Shield)", cost: 700, desc: "Protects streak & blocks Penalty Zone for 1 day", isShield: true }
+  ];
+
   function defaultSys() {
     return {
-      xp: 0, streak: 0, lastEvaluatedDate: null, wakeTarget: "06:00",
+      xp: 0, gold: 0, shields: 0, chimeOn: true, streak: 0, lastEvaluatedDate: null, wakeTarget: "06:00",
       questDefs: JSON.parse(JSON.stringify(DEFAULT_QUEST_DEFS)),
+      shopItems: JSON.parse(JSON.stringify(DEFAULT_SHOP)),
       daily: {}, penalties: [],
       rankSync: { updatedAt: null, focusMinToday: 0, tasksDone: 0, tasksTotal: 0, backlog: 0, gtAvgNet: null, ankiDue: 0, examDays: null }
     };
@@ -2088,6 +2237,101 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
   if (!sys.daily) sys.daily = {};
   if (!Array.isArray(sys.penalties)) sys.penalties = [];
   if (!sys.rankSync) sys.rankSync = defaultSys().rankSync;
+  if (typeof sys.gold !== "number") sys.gold = 0;
+  if (typeof sys.shields !== "number") sys.shields = 0;
+  if (typeof sys.chimeOn !== "boolean") sys.chimeOn = true;
+  if (!Array.isArray(sys.shopItems) || !sys.shopItems.length) sys.shopItems = JSON.parse(JSON.stringify(DEFAULT_SHOP));
+
+  function playSysChime(kind = "ok") {
+    if (!sys.chimeOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = kind === "reward" ? [587.3, 880, 1174.6] : kind === "penalty" ? [320, 240] : [659.2, 987.7];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const t0 = ctx.currentTime + i * 0.08;
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.26);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + 0.28);
+      });
+    } catch (e) {}
+  }
+
+  window.toggleSysChime = function () {
+    sys.chimeOn = !sys.chimeOn;
+    saveSys(); renderSystem();
+    if (sys.chimeOn) playSysChime("ok");
+  };
+
+  window.sysBuyShopItem = function (id) {
+    const item = sys.shopItems.find(x => x.id === id);
+    if (!item) return;
+    if ((sys.gold || 0) < item.cost) {
+      showSysBanner("[ ! ] INSUFFICIENT GOLD", `Need ${item.cost} G (You have ${sys.gold || 0} G). Complete Daily Quests to earn Gold.`, true);
+      return;
+    }
+    sys.gold -= item.cost;
+    if (item.isShield) {
+      sys.shields = (sys.shields || 0) + 1;
+      sys.penalties = [];
+    }
+    playSysChime("reward");
+    saveSys(); renderSystem();
+    showSysReward("[ ! ] REWARD CLAIMED", item.name.toUpperCase(), item.isShield
+      ? `Spent ${item.cost} G. Status Recovery Shield activated — any active penalties cleared!`
+      : `Spent ${item.cost} G. Enjoy your earned reward — you've put in the work.`);
+  };
+
+  window.sysAddCustomShopItem = function () {
+    const name = prompt("Reward name (e.g., Sunday Gaming 1hr):");
+    if (!name || !name.trim()) return;
+    const cost = Math.max(50, Number(prompt("Gold cost (e.g., 350):", "350")) || 350);
+    sys.shopItems.push({ id: "sh_" + Date.now(), name: name.trim(), cost, desc: "Custom System reward" });
+    saveSys(); renderSystem();
+    showSysBanner("[ SHOP UPDATED ]", `Added "${name.trim()}" for ${cost} G.`);
+  };
+
+  function renderRadarChart(st) {
+    const svg = document.getElementById("sysRadarSvg");
+    if (!svg) return;
+    const cx = 110, cy = 102, maxR = 66;
+    const stats = [
+      { k: "STR", v: st.STR },
+      { k: "VIT", v: st.VIT },
+      { k: "INT", v: st.INT },
+      { k: "SEN", v: st.SEN },
+      { k: "AGI", v: st.AGI }
+    ];
+    const pt = (idx, r) => {
+      const a = (idx * 2 * Math.PI) / 5 - Math.PI / 2;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    };
+    const rings = [0.33, 0.66, 1].map(f => {
+      const pts = stats.map((_, i) => pt(i, maxR * f).map(n => n.toFixed(1)).join(",")).join(" ");
+      return `<polygon class="radar-grid" points="${pts}" />`;
+    }).join("");
+    const axes = stats.map((_, i) => {
+      const [x, y] = pt(i, maxR);
+      return `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" />`;
+    }).join("");
+    const polyPts = stats.map((s, i) => pt(i, maxR * Math.max(0.12, Math.min(1, s.v / 100))).map(n => n.toFixed(1)).join(",")).join(" ");
+    const dots = stats.map((s, i) => {
+      const [x, y] = pt(i, maxR * Math.max(0.12, Math.min(1, s.v / 100)));
+      return `<circle class="radar-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" />`;
+    }).join("");
+    const labels = stats.map((s, i) => {
+      const [x, y] = pt(i, maxR + 18);
+      return `<text class="radar-lbl" x="${x.toFixed(1)}" y="${(y - 2).toFixed(1)}">${s.k}</text><text class="radar-val" x="${x.toFixed(1)}" y="${(y + 9).toFixed(1)}">${s.v}</text>`;
+    }).join("");
+    svg.innerHTML = rings + axes + `<polygon class="radar-poly" points="${polyPts}" />` + dots + labels;
+  }
 
   function saveSys() { try { localStorage.setItem(SYS_KEY, JSON.stringify(sys)); } catch (e) {} }
 
@@ -2195,7 +2439,9 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
     if (pct >= 100 && !log.completedBannerShown) {
       log.completedBannerShown = true;
       sys.xp = (sys.xp || 0) + 150;
+      sys.gold = (sys.gold || 0) + 100;
       sys.streak = (sys.streak || 0) + 1;
+      playSysChime("reward");
       showSysReward("[ ! ] DAILY QUEST COMPLETE", "+150 XP EARNED", `All daily objectives cleared! Streak is now ${sys.streak} day(s). Status Recovery & +10 Stat Growth unlocked.`);
     }
     saveSys(); renderSystem();
@@ -2311,7 +2557,9 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
     p.done = !p.done;
     if (!sys.penalties.some(x => !x.done)) {
       sys.xp = (sys.xp || 0) + 50;
+      sys.gold = (sys.gold || 0) + 40;
       sys.penalties = [];
+      playSysChime("reward");
       showSysReward("[ ! ] PENALTY SURVIVED", "+50 RESILIENCE XP", "Penalty Zone cleared. Full Rank progression restored.");
     }
     saveSys(); renderSystem();
@@ -2527,6 +2775,17 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
       const volNow = db.workouts.filter(w => w.date >= cut7).reduce((a, w) => a + workoutVolume(w), 0);
       const volPrev = db.workouts.filter(w => w.date >= cut14 && w.date < cut7).reduce((a, w) => a + workoutVolume(w), 0);
       $("sysLoadDelta").textContent = volNow ? (volPrev ? `${volNow >= volPrev ? "+" : ""}${Math.round(((volNow - volPrev) / volPrev) * 100)}%` : `${Math.round(volNow / 1000)}k`) : "--";
+    }
+    renderRadarChart(st);
+    if ($("sysGoldPill")) $("sysGoldPill").textContent = `${sys.gold || 0} G`;
+    if ($("sysChimeToggleBtn")) $("sysChimeToggleBtn").textContent = sys.chimeOn ? "Sound: ON" : "Sound: OFF";
+    const shopHost = $("sysShopList");
+    if (shopHost) {
+      shopHost.innerHTML = (sys.shopItems || []).map(item => `
+        <div class="shop-row">
+          <div style="min-width:0;"><b>${item.name}</b><small>${item.desc || ""}</small></div>
+          <button class="qbtn gold" onclick="sysBuyShopItem('${item.id}')">${item.cost} G</button>
+        </div>`).join("");
     }
     renderPhysiquePhotos();
   };

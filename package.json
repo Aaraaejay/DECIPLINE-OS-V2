@@ -1,8 +1,8 @@
 {
   "name": "discipline-os",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "private": true,
-  "description": "Discipline OS v4.1 \u2014 Authentic Solo Leveling System + Instant Rank OS Deep-Link Sync",
+  "description": "Discipline OS v4.2 \u2014 The System (5-Stat Radar, Floating Dock, System Shop & Decluttered Sync)",
   "scripts": {
     "cap:sync": "npx cap sync android"
   },
