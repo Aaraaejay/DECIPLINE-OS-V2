@@ -1,6 +1,6 @@
 {
   "name": "discipline-os",
-  "version": "4.5.0",
+  "version": "4.5.1",
   "private": true,
   "description": "Discipline OS v4.5 \u2014 Strava-Style Live GPS Run/Walk Tracker, 1km Audio Splits, Drift Filter & Shareable Route Cards",
   "scripts": {

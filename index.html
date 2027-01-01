@@ -876,6 +876,7 @@ body {
   margin: 10px 0;
 }
 #gpsLeafletMap { width: 100%; height: 100%; background: #05070c; z-index: 1; }
+#gpsLeafletMap .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(75%); }
 #gpsFallbackSvg {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
   pointer-events: none;
@@ -1260,7 +1261,7 @@ body {
 <details class="accordion settings-sub" id="settingsBackup"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> &nbsp; Backup &amp; Data</span><span class="pill">Local storage</span></summary><div class="accordion-body"><p class="sub">All records are stored locally on this device. Export backups regularly and keep a copy somewhere safe. Importing a backup replaces the current records.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><p class="sub">No account, subscription or internet connection is required after installation.</p><button class="danger" onclick="clearAll()">Delete all app data</button></div></details>
 </div></details>
 </section>
-<footer>DISCIPLINE OS 4.5 · THE SYSTEM · LOCAL-FIRST</footer></main>
+<footer>DISCIPLINE OS 4.5.1 · THE SYSTEM · LOCAL-FIRST</footer></main>
 <div id="appConfirm" hidden style="position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:22px" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" onclick="if(event.target===this)closeAppConfirm()"><div style="width:min(100%,360px);background:#151a20;border:1px solid #39444e;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009"><div id="appConfirmTitle" style="font-size:16px;font-weight:800;margin-bottom:8px">Discipline OS</div><div id="appConfirmMessage" class="sub" style="font-size:13px;margin-bottom:18px">Are you sure?</div><div class="actions" style="justify-content:flex-end"><button class="secondary" onclick="closeAppConfirm()">Cancel</button><button id="appConfirmOk" class="danger" onclick="acceptAppConfirm()">Delete</button></div></div></div>
 
 <div id="appToast" class="toast" role="status" aria-live="polite"></div>
@@ -3377,7 +3378,7 @@ searchFoods = async function () {
       const el = document.getElementById("gpsLeafletMap");
       if (!el) return;
       leafMap = window.L.map(el, { zoomControl: false, attributionControl: false }).setView([lat, lng], 16);
-      window.L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 19 }).addTo(leafMap);
+      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(leafMap);
       leafPoly = window.L.polyline([], { color: "#ff5e4d", weight: 4.5, opacity: 0.95 }).addTo(leafMap);
       leafDot = window.L.circleMarker([lat, lng], { radius: 6, fillColor: "#11d2ef", color: "#ffffff", weight: 2, fillOpacity: 1 }).addTo(leafMap);
     } catch (e) {}
