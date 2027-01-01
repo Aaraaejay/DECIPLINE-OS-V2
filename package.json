@@ -1,8 +1,8 @@
 {
   "name": "discipline-os",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "private": true,
-  "description": "Discipline OS v4.3 \u2014 2027 Campaign (60k XP Curve, AI-Appraised Shop, Boss Raids, Anti-Habits & VIT Physique Bonus)",
+  "description": "Discipline OS v4.4 \u2014 AI Photo Vision, Offline Food DB, Anti-Loophole Penalty, Wake Button & Long-Term Stats",
   "scripts": {
     "cap:sync": "npx cap sync android"
   },

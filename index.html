@@ -880,6 +880,7 @@ body {
 </div>
 <div class="macro-panel tap-card" style="margin-bottom:12px" onclick="showTab('nutrition')" role="button" tabindex="0"><div class="row"><b>CALORIES & NUTRITION</b><span class="pill">Today's intake ›</span></div><div class="macro-panel-grid"><div><div class="svg-ring-wrap" id="homeCalorieRing" style="--ring:#ff9b45"><svg class="svg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="svg-ring-track" cx="50" cy="50" r="42"/><circle class="svg-ring-fill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="svg-ring-center"><b id="homeCaloriesValue">0</b><small>KCAL</small></div></div><div class="dashboard-muted" id="homeCaloriesTarget" style="text-align:center">of target</div></div><div><div class="row" style="margin-bottom:5px"><span class="dash-label">MACROS</span><b style="font-size:12px" id="homeProteinValue">0 g protein</b></div><div class="macro-line"><small>PROTEIN</small><div class="dash-bar" style="--c:#55d69a"><span id="homeProteinBar"></span></div><small id="homeProteinText">0 / 150g</small></div><div class="macro-line"><small>CARBS</small><div class="dash-bar" style="--c:#ad8cff"><span id="homeCarbsBar"></span></div><small id="homeCarbsText">0 / 172g</small></div><div class="macro-line"><small>FATS</small><div class="dash-bar" style="--c:#ff657a"><span id="homeFatBar"></span></div><small id="homeFatText">0 / 48g</small></div></div></div><div class="dashboard-muted" id="homeNutritionRemaining"></div></div>
 <div class="card"><div class="row"><h2 id="checklistHeading">Today's priorities</h2><div class="actions" style="gap:6px"><button class="ghost" style="min-height:28px;padding:3px 9px;font-size:10px" onclick="editHabits()">Edit</button><span class="pill" id="habitCount">0/7</span></div></div><div id="homeHabits"></div><div class="dashboard-muted" style="margin-top:8px">Keep the list focused on the habits that matter today.</div></div>
+<button type="button" id="homeWakeBtn" onclick="sysLogWakeNow()" style="width:100%;min-height:50px;margin-top:2px;margin-bottom:14px;border-radius:16px;background:linear-gradient(135deg,rgba(6,93,215,0.9),rgba(17,210,239,0.88));color:#020617;font-size:14px;font-weight:900;letter-spacing:0.06em;box-shadow:0 8px 24px rgba(17,210,239,0.28);">🌅 LOG WAKE-UP NOW</button>
 </section>
 
 <section id="system" class="section">
@@ -1153,7 +1154,7 @@ body {
 <details class="accordion settings-sub" id="settingsBackup"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> &nbsp; Backup &amp; Data</span><span class="pill">Local storage</span></summary><div class="accordion-body"><p class="sub">All records are stored locally on this device. Export backups regularly and keep a copy somewhere safe. Importing a backup replaces the current records.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><p class="sub">No account, subscription or internet connection is required after installation.</p><button class="danger" onclick="clearAll()">Delete all app data</button></div></details>
 </div></details>
 </section>
-<footer>DISCIPLINE OS 4.3 · THE SYSTEM · LOCAL-FIRST</footer></main>
+<footer>DISCIPLINE OS 4.4 · THE SYSTEM · LOCAL-FIRST</footer></main>
 <div id="appConfirm" hidden style="position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:22px" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" onclick="if(event.target===this)closeAppConfirm()"><div style="width:min(100%,360px);background:#151a20;border:1px solid #39444e;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009"><div id="appConfirmTitle" style="font-size:16px;font-weight:800;margin-bottom:8px">Discipline OS</div><div id="appConfirmMessage" class="sub" style="font-size:13px;margin-bottom:18px">Are you sure?</div><div class="actions" style="justify-content:flex-end"><button class="secondary" onclick="closeAppConfirm()">Cancel</button><button id="appConfirmOk" class="danger" onclick="acceptAppConfirm()">Delete</button></div></div></div>
 
 <div id="appToast" class="toast" role="status" aria-live="polite"></div>
@@ -1201,7 +1202,8 @@ body {
 </div>
 </div></div>
 <button type="button" class="ai-fab" id="aiFab" onclick="openAiDrawer()" aria-label="Open Discipline AI" title="Discipline AI"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></button>
-<div id="aiSheet" class="ai-sheet" hidden onclick="if(event.target===this)closeAiDrawer()"><div class="ai-panel" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle"><div class="ai-head"><div><b id="aiDrawerTitle" style="font-size:15px">Discipline AI</b><div class="compact-caption" id="aiModelBadge">Ready</div></div><div class="actions"><button class="ghost tts-btn" id="aiTtsBtn" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="toggleAiVoiceReplies()" title="Read replies aloud">🔊 Off</button><button class="ghost" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="clearAiChat()">Clear</button><button class="ghost" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="closeAiDrawer();openSettingsPanel('moreAiSettings')">Key</button><button class="ghost" style="min-height:32px;padding:4px 10px;font-size:13px" onclick="closeAiDrawer()">✕</button></div></div><div class="ai-messages" id="aiMessages"></div><div class="ai-quick-bar"><button onclick="sendAiQuick('Give me a quick summary of my day so far')">Today status</button><button onclick="sendAiQuick('Start a 45 minute Medicine focus timer')">Start 45m timer</button><button onclick="sendAiQuick('Estimate calories, protein, carbs, fat, fiber and micronutrients for 200g cooked dal and 2 wheat rotis')">Estimate meal</button><button onclick="sendAiQuick('Quiz me with 3 high-yield clinical questions')">Study quiz</button></div><div class="ai-input-bar"><button type="button" class="mic-btn" id="aiMicBtn" onclick="toggleAiMic()" aria-label="Speak to Discipline AI" title="Speak command or question"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button><textarea id="aiInput" rows="1" placeholder="Speak or type: study doubts, food, timers..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiMessage()}"></textarea><button id="aiSendBtn" onclick="sendAiMessage()">Send</button></div></div></div>
+<div id="aiSheet" class="ai-sheet" hidden onclick="if(event.target===this)closeAiDrawer()"><div class="ai-panel" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle"><div class="ai-head"><div><b id="aiDrawerTitle" style="font-size:15px">Discipline AI</b><div class="compact-caption" id="aiModelBadge">Ready</div></div><div class="actions"><button class="ghost tts-btn" id="aiTtsBtn" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="toggleAiVoiceReplies()" title="Read replies aloud">🔊 Off</button><button class="ghost" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="clearAiChat()">Clear</button><button class="ghost" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="closeAiDrawer();openSettingsPanel('moreAiSettings')">Key</button><button class="ghost" style="min-height:32px;padding:4px 10px;font-size:13px" onclick="closeAiDrawer()">✕</button></div></div><div class="ai-messages" id="aiMessages"></div><div class="ai-quick-bar"><button onclick="sendAiQuick('Give me a quick summary of my day so far')">Today status</button><button onclick="sendAiQuick('Start a 45 minute Medicine focus timer')">Start 45m timer</button><button onclick="sendAiQuick('Estimate calories, protein, carbs, fat, fiber and micronutrients for 200g cooked dal and 2 wheat rotis')">Estimate meal</button><button onclick="sendAiQuick('Quiz me with 3 high-yield clinical questions')">Study quiz</button></div><div id="aiPhotoPreviewRow" hidden style="padding:6px 12px 0;display:flex;align-items:center;gap:8px;background:#0d111a;"><img id="aiPhotoPreviewImg" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid #38bdf8;" alt="Attached" /><span class="compact-caption" style="flex:1;">Photo attached for Gemini Vision</span><button type="button" class="ghost" style="min-height:28px;padding:2px 8px;font-size:11px;" onclick="clearAiAttachedPhoto()">✕</button></div>
+<div class="ai-input-bar"><button type="button" class="mic-btn" id="aiPhotoBtn" onclick="document.getElementById('aiPhotoInput').click()" aria-label="Attach photo" title="Attach photo for AI">📷</button><input type="file" id="aiPhotoInput" accept="image/*" hidden onchange="handleAiPhotoAttach(event)" /><button type="button" class="mic-btn" id="aiMicBtn" onclick="toggleAiMic()" aria-label="Speak to Discipline AI" title="Speak command or question"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button><textarea id="aiInput" rows="1" placeholder="Speak or type: study doubts, food, timers..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiMessage()}"></textarea><button id="aiSendBtn" onclick="sendAiMessage()">Send</button></div></div></div>
 
 <div id="subjectEditModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="subjEditTitle" onclick="if(event.target===this)closeSubjectModal()"><div class="modal-card"><h3 id="subjEditTitle">Edit subject</h3><div class="grid"><div><label>Yield tier</label><select id="subjEditTier"><option value="vhy">Very High-Yield</option><option value="hy">High-Yield</option><option value="short">Short Subject</option></select></div><div><label>Revision round</label><select id="subjEditRound"><option value="0">Not started (R0)</option><option value="1">R1</option><option value="2">R2</option><option value="3">R3</option><option value="4">Final</option></select></div><div><label>Readiness</label><select id="subjEditConf"><option value="okay">🟡 Okay</option><option value="weak">🔴 Weak</option><option value="strong">🟢 Strong</option></select></div><div><label>PYQ coverage</label><input id="subjEditPyq" placeholder="e.g. 2019–2025"></div></div><label>Target sources (completion % counts only checked targets)</label><div id="subjTargetChecks" class="src-pills"></div><label>Resume bookmark (page / topic)</label><input id="subjEditBookmark" placeholder="e.g. WOR Pharm p. 38 — ANS"><label>Weak topics / high-yield focus (1-line note)</label><input id="subjEditWeakNote" placeholder="e.g. Vasculitis, RTA, Acid-Base"><label>Chapter / topic checklist (one per line)</label><textarea id="subjEditTopics" rows="4" placeholder="ANS&#10;CVS&#10;Antimicrobials"></textarea><div class="actions" style="justify-content:flex-end;margin-top:8px"><button class="secondary" onclick="closeSubjectModal()">Cancel</button><button onclick="saveSubjectModal()">Save subject</button></div></div></div>
 <div id="gtModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gtModalTitle" onclick="if(event.target===this)closeGtModal()"><div class="modal-card"><h3 id="gtModalTitle">Log Grand Test / Mock</h3><div class="grid"><div><label>Date</label><input id="gtDateInput" type="date"></div><div><label>Test name / platform</label><input id="gtNameInput" placeholder="e.g. Marrow GT 4"></div></div><div class="grid"><div><label>Correct</label><input id="gtCorrectInput" type="number" min="0" placeholder="135"></div><div><label>Incorrect</label><input id="gtIncorrectInput" type="number" min="0" placeholder="45"></div><div><label>Unattempted</label><input id="gtUnattInput" type="number" min="0" placeholder="20"></div><div><label>Percentile (optional)</label><input id="gtPercInput" type="number" step=".1" min="0" max="100" placeholder="88.5"></div></div><label>Score (optional — auto-calc +4/−1 if blank)</label><input id="gtScoreInput" type="number" placeholder="Leave blank for NEET PG +4/-1"><label>Weak subjects to flag for Review (comma-separated, up to 3)</label><input id="gtWeakInput" placeholder="e.g. Pharmacology, Ophthalmology, PSM"><div class="actions" style="justify-content:flex-end;margin-top:8px"><button class="secondary" onclick="closeGtModal()">Cancel</button><button onclick="saveGtEntry()">Save GT</button></div></div></div>
@@ -1312,7 +1314,7 @@ function renderWeightHistory(dates){let a=db.measurements.filter(x=>(!dates||dat
 
 function toggleHabit(i,on){haptic(10);snapshotTargets(activeDate);let a=dayChecks(activeDate);db.checks[activeDate]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}function habitHTML(id){let el=$(id);if(!el)return;let done=dayChecks(activeDate);el.innerHTML=db.habits.map((h,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${esc(h)}</span></label>`).join('')}function editHabits(){showAppPrompt({title:'Edit daily habits',hint:'Enter up to 10 habits, one per line.',value:db.habits.join('\n'),multiline:true},raw=>{let a=raw.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(a.length){db.habits=a;save();showToast('Habits updated')}})} function resetHabits(){db.checks[activeDate]=[];save()}
 function sleepMinutes(a,b){if(!a||!b)return 0;let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),m=bh*60+bm-(ah*60+am);return m<0?m+1440:m}function updateSleepDuration(){let s=db.sleep[activeDate]||{},a=$('bedtime').value||s.bedtime,b=$('waketime').value||s.waketime,m=sleepMinutes(a,b);$('sleepDuration').textContent=m?`Planned sleep window: ${Math.floor(m/60)}h ${m%60}m`:'Enter bedtime and wake time to see the planned sleep window.'}function saveSleep(){db.sleep[activeDate]={bedtime:$('bedtime').value,waketime:$('waketime').value};$('sleepStatus').textContent='Sleep schedule saved.';save()}function saveDailyPlan(){db.dailyPlans=db.dailyPlans||{};db.restDays=db.restDays||{};db.dailyPlans[activeDate]={...(db.dailyPlans[activeDate]||{}),note:$('planNote').value};db.restDays[activeDate]=$('restDay').checked;$('planStatus').textContent='Note saved for '+formatDate(activeDate)+'.';save()}
-function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v4.3-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
+function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v4.4-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
 
 function consistencyDays(){let d=new Date(today()+'T12:00:00'),count=0;for(let i=0;i<366;i++){let k=localDate(d),has=(db.checks[k]||[]).length>0||(db.study||[]).some(x=>x.date===k&&studySeconds(x)>0)||(db.workouts||[]).some(x=>x.date===k);if(!has&&!(db.restDays||{})[k])break;count++;d.setDate(d.getDate()-1)}return count}
 function renderLifestyleMeta(){if($('consistencyStreak'))$('consistencyStreak').textContent=consistencyDays()+' days';let t=db.backupMeta?.exportedAt,days=t?Math.floor((Date.now()-new Date(t).getTime())/86400000):null;$('backupReminder').textContent=!t?'No backup recorded yet · export a JSON backup and keep it outside the phone.':days>=7?'Backup reminder · last export was '+days+' days ago. Make a fresh copy.':'Last backup exported '+days+' day(s) ago · keep another copy outside the device.'}
@@ -2396,11 +2398,12 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
 
   function offlineAppraiseReward(name) {
     const s = name.toLowerCase();
-    if (/trip|vacation|phone|laptop|watch|shoes|concert|weekend|day off|shopping/.test(s)) return { cost: 1400, reason: "Major lifestyle treat (System Appraised)" };
-    if (/biryani|pizza|burger|cheat|buffet|party|drinks|outing|dinner|restaurant/.test(s)) return { cost: 550, reason: "Indulgent meal / outing (System Appraised)" };
+    if (/alcohol|whisky|whiskey|vodka|rum|beer|wine|oaksmith|375|750|club|pub|hangover|all-nighter/.test(s)) return { cost: 1800, reason: "High next-day recovery & study disruption tax" };
+    if (/trip|vacation|phone|laptop|watch|shoes|concert|weekend|day off|shopping/.test(s)) return { cost: 1500, reason: "Major lifestyle treat (System Appraised)" };
+    if (/biryani|pizza|burger|cheat|buffet|party|drinks|outing|dinner|restaurant/.test(s)) return { cost: 650, reason: "Indulgent meal / outing (System Appraised)" };
     if (/movie|anime|game|gaming|netflix|series|sleep in|nap/.test(s)) return { cost: 350, reason: "Leisure block (System Appraised)" };
     if (/coffee|snack|ice cream|chocolate|youtube|music|break/.test(s)) return { cost: 200, reason: "Small dopamine treat (System Appraised)" };
-    return { cost: 400, reason: "Standard System appraisal" };
+    return { cost: 450, reason: "Standard System appraisal" };
   }
 
   window.sysAddCustomShopItem = async function () {
@@ -2417,7 +2420,7 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: `You are The System from Solo Leveling appraising a real-world reward for a NEET PG medical aspirant who earns 100 Gold per 100% Daily Quest day. Price this reward fairly so they cannot cheat: "${clean}". Guidelines: small snack/break = 150-250G, movie/gaming 2h = 300-450G, cheat meal/outing = 500-750G, major purchase/full day off = 1200-2500G. Reply ONLY valid JSON: {"cost":number,"reason":"max 7 words"}` }] }],
+            contents: [{ role: "user", parts: [{ text: `You are The System from Solo Leveling appraising a real-world reward for a NEET PG medical aspirant who earns 100 Gold per 100% Daily Quest day. Price this reward fairly so they cannot cheat: "${clean}". CRITICAL: Factor in NEXT-DAY DISRUPTION (hangover, poor sleep, missed morning run/gym/study). Guidelines: small snack/break = 150-250G, movie/gaming 2h = 350-450G, cheat meal = 600-800G, alcohol/drinking/late-night party that impairs next-day performance = 1600-2500G, major purchase/full day off = 1500-2500G. Reply ONLY valid JSON: {"cost":number,"reason":"max 7 words"}` }] }],
             generationConfig: { maxOutputTokens: 120 }
           })
         });
@@ -2629,11 +2632,14 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
     const water = getDayWater(t);
     const runRatio = Math.min(1, getEffectiveRunKm(t) / 5);
 
-    const STR = Math.min(99, Math.round(12 + workouts7d * 7 + repRatio * 22 + Object.keys(sys.daily).length * 0.8));
-    const VIT = Math.min(99, Math.round(12 + runRatio * 20 + Math.min(1, water.val / water.goal) * 16 + sys.streak * 1.5 + getPhysiqueVitBonus()));
-    const INT = Math.min(99, Math.round(12 + Math.min(45, (Number(rs.focusMinToday) || 0) / 8) + (Number(rs.tasksDone) || 0) * 3));
-    const SEN = Math.min(99, Math.round(12 + (rs.gtAvgNet ? Math.max(0, Math.min(50, Number(rs.gtAvgNet) / 14)) : 8) + (rs.ankiDue === 0 ? 12 : 0)));
-    const AGI = Math.min(99, Math.round(12 + (qPct * 0.35) + (rs.backlog === 0 ? 14 : Math.max(0, 10 - (rs.backlog || 0) * 2)) + sys.streak * 1.2));
+    const totalWorkouts = (typeof db !== "undefined" && Array.isArray(db.workouts)) ? db.workouts.length : 0;
+    const totalActiveDays = Object.keys(sys.daily).length;
+    const xpTierBoost = Math.min(35, Math.floor((sys.xp || 0) / 1700));
+    const STR = Math.min(99, Math.round(10 + Math.min(40, totalWorkouts * 0.5) + workouts7d * 1.8 + repRatio * 6 + xpTierBoost * 0.6));
+    const VIT = Math.min(99, Math.round(10 + Math.min(28, totalActiveDays * 0.25) + runRatio * 6 + Math.min(1, water.val / water.goal) * 5 + Math.min(20, sys.streak * 0.4) + getPhysiqueVitBonus()));
+    const INT = Math.min(99, Math.round(10 + xpTierBoost + Math.min(20, (Number(rs.focusMinToday) || 0) / 20) + Math.min(15, (Number(rs.tasksDone) || 0) * 1.5)));
+    const SEN = Math.min(99, Math.round(10 + (rs.gtAvgNet ? Math.max(0, Math.min(55, Number(rs.gtAvgNet) / 12)) : 4) + (rs.ankiDue === 0 ? 6 : 0) + xpTierBoost * 0.5));
+    const AGI = Math.min(99, Math.round(10 + Math.min(30, sys.streak * 0.5) + (qPct * 0.12) + (rs.backlog === 0 ? 8 : 0) + xpTierBoost * 0.7));
 
     const todayXp = Math.round(qPct * 1.5 + Math.min(80, (Number(rs.focusMinToday) || 0) * 0.25));
     const activePenalties = sys.penalties.filter(p => !p.done).length;
@@ -2751,6 +2757,10 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
 
   window.sysEvaluateYesterday = function (manual = false) {
     const yDate = localDate(new Date(Date.now() - 86400000));
+    if (sys.penaltiesClearedDate === today()) {
+      if (manual) showSysBanner("[ PENALTIES CLEARED ]", "Today's Penalty Zone is already completed. No further penalties owed.");
+      return;
+    }
     if (!manual && sys.lastEvaluatedDate === today()) return;
     sys.lastEvaluatedDate = today();
     const yLog = sys.daily[yDate];
@@ -2786,6 +2796,7 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
       sys.xp = (sys.xp || 0) + 50;
       sys.gold = (sys.gold || 0) + 40;
       sys.penalties = [];
+      sys.penaltiesClearedDate = today();
       playSysChime("reward");
       showSysReward("[ ! ] PENALTY SURVIVED", "+50 RESILIENCE XP", "Penalty Zone cleared. Full Rank progression restored.");
     }
@@ -3073,6 +3084,110 @@ $('todayLine').textContent='Build consistency. One day at a time.';$('workoutDat
     try { renderSystem(); } catch (e) {}
   }, 300);
 })();
+
+
+
+/* ===== DISCIPLINE OS v4.4 · AI PHOTO VISION + OFFLINE INDIAN/GYM FOOD DB ===== */
+let aiAttachedPhotoB64 = null;
+window.handleAiPhotoAttach = function (e) {
+  const file = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxD = 1024;
+      let w = img.width, h = img.height;
+      if (w > maxD || h > maxD) { const ratio = Math.min(maxD / w, maxD / h); w = Math.round(w * ratio); h = Math.round(h * ratio); }
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      const dataUrl = c.toDataURL("image/jpeg", 0.76);
+      aiAttachedPhotoB64 = dataUrl.split(",")[1];
+      if ($("aiPhotoPreviewImg")) $("aiPhotoPreviewImg").src = dataUrl;
+      if ($("aiPhotoPreviewRow")) $("aiPhotoPreviewRow").hidden = false;
+      showToast("Photo attached — type or tap Send");
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+};
+window.clearAiAttachedPhoto = function () {
+  aiAttachedPhotoB64 = null;
+  if ($("aiPhotoPreviewRow")) $("aiPhotoPreviewRow").hidden = true;
+};
+
+// Wrap sendAiMessage so attached photo is sent with inlineData to Gemini Vision
+const _v44OrigSendAi = sendAiMessage;
+sendAiMessage = async function () {
+  if (!aiAttachedPhotoB64) return _v44OrigSendAi();
+  const inp = $("aiInput"), text = (inp?.value || "").trim() || "Analyze this image and help me.", sendBtn = $("aiSendBtn");
+  const cfg = db.aiConfig || {}, apiKey = (cfg.apiKey || "").trim(), model = cfg.model || "gemini-3.5-flash-lite";
+  if (!apiKey) { showToast("Add your free Gemini API key in More → Settings → Discipline AI first.", true); closeAiDrawer(); openSettingsPanel("moreAiSettings"); return; }
+  const b64 = aiAttachedPhotoB64;
+  clearAiAttachedPhoto();
+  db.aiChat = db.aiChat || []; db.aiChat.push({ role: "user", text: "📷 [Photo] " + text });
+  if (inp) inp.value = "";
+  renderAiMessages(); if (sendBtn) sendBtn.disabled = true;
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: buildAiContext() }] },
+        contents: [{ role: "user", parts: [{ text }, { inlineData: { mimeType: "image/jpeg", data: b64 } }] }],
+        generationConfig: { maxOutputTokens: 1024 }
+      })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const raw = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n").trim();
+    let action = null, cleanText = raw;
+    const match = raw.match(/```action\s*([\s\S]*?)```/i);
+    if (match) { try { action = JSON.parse(match[1].trim()); cleanText = raw.replace(match[0], "").trim(); } catch (e) {} }
+    db.aiChat.push({ role: "model", text: cleanText || "Done.", action, actionDone: false });
+    localStorage.setItem(KEY, JSON.stringify(db)); renderAiMessages(); speakAiReply(cleanText);
+  } catch (e) {
+    db.aiChat.push({ role: "model", text: "⚠️ Vision error: " + (e?.message || "Check connection & API key") });
+    localStorage.setItem(KEY, JSON.stringify(db)); renderAiMessages();
+  } finally { if (sendBtn) sendBtn.disabled = false; }
+};
+
+// Built-in Offline Indian + Gym Food Database (instant search even if Open Food Facts is down)
+const OFFLINE_FOOD_DB = [
+  { name: "Boiled Egg (Whole)", brand: "Offline DB", per100: { calories: 155, protein: 13, carbs: 1.1, fat: 11 }, micros: { Iron: { v: 1.2, u: "mg" } } },
+  { name: "Egg White (Boiled)", brand: "Offline DB", per100: { calories: 52, protein: 11, carbs: 0.7, fat: 0.2 }, micros: {} },
+  { name: "Chicken Breast (Cooked)", brand: "Offline DB", per100: { calories: 165, protein: 31, carbs: 0, fat: 3.6 }, micros: {} },
+  { name: "Paneer (Amul / Homemade)", brand: "Offline DB", per100: { calories: 265, protein: 18, carbs: 3, fat: 21 }, micros: { Calcium: { v: 208, u: "mg" } } },
+  { name: "Whey Protein Powder", brand: "Offline DB", per100: { calories: 390, protein: 78, carbs: 8, fat: 4 }, micros: {} },
+  { name: "Wheat Roti / Chapati", brand: "Offline DB", per100: { calories: 297, protein: 9.8, carbs: 56, fat: 3.7 }, micros: { Fiber: { v: 4.5, u: "g" } } },
+  { name: "Cooked White Rice", brand: "Offline DB", per100: { calories: 130, protein: 2.7, carbs: 28, fat: 0.3 }, micros: {} },
+  { name: "Cooked Yellow Dal (Tadka)", brand: "Offline DB", per100: { calories: 116, protein: 7, carbs: 16, fat: 2.6 }, micros: { Fiber: { v: 4, u: "g" } } },
+  { name: "Rolled Oats (Dry)", brand: "Offline DB", per100: { calories: 389, protein: 16.9, carbs: 66, fat: 6.9 }, micros: { Fiber: { v: 10.6, u: "g" } } },
+  { name: "Banana", brand: "Offline DB", per100: { calories: 89, protein: 1.1, carbs: 23, fat: 0.3 }, micros: { Potassium: { v: 358, u: "mg" } } },
+  { name: "Dahi / Plain Curd", brand: "Offline DB", per100: { calories: 61, protein: 3.5, carbs: 4.7, fat: 3.3 }, micros: { Calcium: { v: 121, u: "mg" } } },
+  { name: "Milk (Toned)", brand: "Offline DB", per100: { calories: 58, protein: 3.1, carbs: 4.8, fat: 3.0 }, micros: { Calcium: { v: 120, u: "mg" } } },
+  { name: "Chicken Biryani", brand: "Offline DB", per100: { calories: 178, protein: 9.5, carbs: 22, fat: 5.8 }, micros: {} },
+  { name: "Mutton Biryani", brand: "Offline DB", per100: { calories: 210, protein: 10, carbs: 21, fat: 9.2 }, micros: {} },
+  { name: "Steamed Chicken Momos", brand: "Offline DB", per100: { calories: 165, protein: 9.5, carbs: 24, fat: 3.5 }, micros: {} },
+  { name: "Peanut Butter", brand: "Offline DB", per100: { calories: 588, protein: 25, carbs: 20, fat: 50 }, micros: {} },
+  { name: "Soya Chunks (Dry)", brand: "Offline DB", per100: { calories: 345, protein: 52, carbs: 33, fat: 0.5 }, micros: {} },
+  { name: "Almonds (Badam)", brand: "Offline DB", per100: { calories: 579, protein: 21, carbs: 22, fat: 50 }, micros: {} },
+  { name: "Sprouted Moong", brand: "Offline DB", per100: { calories: 105, protein: 7, carbs: 19, fat: 0.4 }, micros: {} },
+  { name: "Fish Curry (Rohu/Katla)", brand: "Offline DB", per100: { calories: 145, protein: 16, carbs: 4, fat: 7 }, micros: {} }
+];
+
+const _origSearchFoods = searchFoods;
+searchFoods = async function () {
+  const q = ($("foodSearchInput")?.value || "").trim().toLowerCase();
+  const host = $("foodSearchResults");
+  if (q.length < 2) return showToast("Type at least 2 characters to search.", true);
+  const localHits = OFFLINE_FOOD_DB.filter(f => f.name.toLowerCase().includes(q));
+  if (localHits.length) {
+    foodSearchResultsCache = localHits;
+    host.innerHTML = localHits.map((p, i) => `<div class="food-result"><div style="min-width:0"><b>${esc(p.name)}</b><small>Instant Offline DB · ${p.per100.calories} kcal · ${p.per100.protein}g P · ${p.per100.carbs}g C · ${p.per100.fat}g F (per 100g)</small></div><button class="secondary" style="min-height:36px;padding:6px 11px;font-size:12px" onclick="openFoodScaleModal(foodSearchResultsCache[${i}])">Add</button></div>`).join("");
+    return;
+  }
+  return _origSearchFoods();
+};
 
 </script>
 <div class="sys-banner" id="sysBanner"><div class="sys-tag" id="sysBannerTag">[ ! ] NOTIFICATION</div><div style="font-size:13px;font-weight:750;margin-top:4px;color:#f8fafc;" id="sysBannerText"></div></div>
