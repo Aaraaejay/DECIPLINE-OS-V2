@@ -1,8 +1,8 @@
 {
   "name": "discipline-os",
-  "version": "4.5.1",
+  "version": "4.6.0",
   "private": true,
-  "description": "Discipline OS v4.5 \u2014 Strava-Style Live GPS Run/Walk Tracker, 1km Audio Splits, Drift Filter & Shareable Route Cards",
+  "description": "Discipline OS v4.6 \u2014 Refined Strava-Style Live GPS (Compass Heading Cone, Re-Center, Fast Pre-Loaded Map & Clean Dark UI)",
   "scripts": {
     "cap:sync": "npx cap sync android"
   },

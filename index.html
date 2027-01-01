@@ -854,58 +854,166 @@ body {
 }
 
 
-/* ===== DISCIPLINE OS v4.5 · STRAVA-STYLE LIVE GPS TRACKER ===== */
+/* ===== DISCIPLINE OS v4.6 · REFINED STRAVA-STYLE LIVE GPS ===== */
 .gps-card {
   position: relative;
-  border-color: rgba(255, 94, 77, 0.42) !important;
-  background: linear-gradient(160deg, rgba(44, 14, 14, 0.72) 0%, #090b10 55%, #040508 100%) !important;
+  padding: 14px !important;
+  border-color: #242d38 !important;
+  background: linear-gradient(155deg, #0e131b 0%, #07090e 100%) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75) !important;
+}
+.gps-card.fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 95 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px calc(14px + env(safe-area-inset-bottom)) !important;
+  background: #05070c !important;
+}
+.gps-card.fullscreen .gps-map-box {
+  flex: 1;
+  height: auto !important;
+  min-height: 260px;
+}
+.gps-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
 }
 .gps-mode-seg {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0;
+  display: inline-flex; background: #090d14; border: 1px solid #232c38;
+  border-radius: 999px; padding: 3px; gap: 3px;
 }
 .gps-mode-seg button {
-  min-height: 38px; padding: 6px 10px; font-size: 12px; font-weight: 800;
-  background: #0c1017; border: 1px solid #2b3442; color: #9eb0bf; box-shadow: none;
+  min-height: 30px; padding: 4px 12px; font-size: 11px; font-weight: 700;
+  border-radius: 999px; background: transparent; border: none; color: #8c9aab;
+  box-shadow: none; letter-spacing: 0.02em;
 }
 .gps-mode-seg button.active {
-  background: linear-gradient(135deg, #ff5e4d, #ff8c42); color: #190806; border-color: #ff9470;
+  background: #1d2633; color: #f4f7fb;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+.gps-icon-btn {
+  width: 34px; height: 34px; min-height: 34px; padding: 0; border-radius: 999px;
+  background: #111722; border: 1px solid #273242; color: #c7d3e0;
+  display: grid; place-items: center; box-shadow: none; font-size: 13px;
 }
 .gps-map-box {
-  position: relative; width: 100%; height: 215px; border-radius: 16px;
-  overflow: hidden; background: #05070c; border: 1px solid rgba(255, 94, 77, 0.3);
-  margin: 10px 0;
+  position: relative; width: 100%; height: 295px; border-radius: 18px;
+  overflow: hidden; background: #0d1629; border: 1px solid #222e42;
+  margin-bottom: 10px;
 }
-#gpsLeafletMap { width: 100%; height: 100%; background: #05070c; z-index: 1; }
-#gpsLeafletMap .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(75%); }
+#gpsLeafletMap { width: 100%; height: 100%; background: #0d1629; z-index: 1; }
+/* Deep-blue Strava-inspired night map palette */
+#gpsLeafletMap .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(196deg) brightness(86%) contrast(96%) saturate(135%);
+}
 #gpsFallbackSvg {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+}
+
+/* Floating Map Controls (Compass, Status, Re-Center) */
+.gps-status-pill {
+  position: absolute; top: 10px; left: 10px; z-index: 6;
+  background: rgba(9, 13, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6eef8; font-size: 10.5px; font-weight: 700; padding: 5px 11px;
+  border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.gps-live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #64748b; display: inline-block;
+}
+.gps-live-dot.on { background: #34d399; box-shadow: 0 0 8px #34d399; }
+.gps-live-dot.paused { background: #fbbf24; }
+
+.gps-compass-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 6;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(9, 13, 22, 0.84); border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); color: #f4f7fb; font-size: 10px; font-weight: 850;
+  display: grid; place-items: center; letter-spacing: 0.04em;
+}
+.gps-map-fabs {
+  position: absolute; right: 10px; bottom: 10px; z-index: 6;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.gps-fab {
+  width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 50%;
+  background: rgba(11, 16, 26, 0.88); border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f1f5f9; display: grid; place-items: center; cursor: pointer;
+  backdrop-filter: blur(10px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+.gps-fab.active {
+  border-color: #38bdf8; color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+/* Live Heading Cone Marker */
+.gps-user-marker {
+  position: relative; width: 48px; height: 48px;
+  display: grid; place-items: center;
+}
+.gps-heading-cone {
+  position: absolute; width: 48px; height: 48px;
+  transform-origin: 50% 50%;
+  transition: transform 0.12s linear;
   pointer-events: none;
 }
-.gps-gait-pill {
-  position: absolute; top: 9px; left: 9px; z-index: 5;
-  background: rgba(5, 8, 14, 0.86); border: 1px solid rgba(255, 148, 71, 0.55);
-  color: #ffd0a8; font-size: 10.5px; font-weight: 800; padding: 4px 10px;
-  border-radius: 999px; backdrop-filter: blur(8px);
+.gps-blue-dot {
+  position: relative; z-index: 2;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #38bdf8; border: 2.5px solid #ffffff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
 }
-.gps-acc-pill {
-  position: absolute; top: 9px; right: 9px; z-index: 5;
-  background: rgba(5, 8, 14, 0.84); border: 1px solid rgba(255,255,255,0.16);
-  color: #9eb0bf; font-size: 10px; font-weight: 700; padding: 4px 9px;
-  border-radius: 999px;
+
+/* Clean Strava-Style Bottom Stats Sheet */
+.gps-sheet {
+  background: #0a0e15; border: 1px solid #1f2836; border-radius: 16px;
+  padding: 12px 10px;
 }
 .gps-metrics {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  padding-bottom: 11px; margin-bottom: 11px; border-bottom: 1px solid #1b2330;
 }
 .gps-metric-box {
-  background: rgba(6, 10, 16, 0.9); border: 1px solid rgba(255, 94, 77, 0.22);
-  border-radius: 13px; padding: 9px 6px; text-align: center;
+  text-align: center; padding: 2px 4px; background: transparent; border: none;
 }
-.gps-metric-box small { display: block; font-size: 9px; letter-spacing: 0.1em; color: #9eb0bf; font-weight: 800; }
-.gps-metric-box b { display: block; font-size: 19px; font-weight: 850; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.gps-metric-box b {
+  display: block; font-size: 20px; font-weight: 800; color: #f8fafc;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+.gps-metric-box small {
+  display: block; font-size: 10px; color: #8b98a9; font-weight: 600; margin-top: 2px;
+}
+
+.gps-controls {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
+}
+.gps-btn-primary {
+  min-height: 44px; border-radius: 999px !important; font-size: 13.5px !important; font-weight: 800 !important;
+  background: #fc4c02 !important; color: #ffffff !important; border: none !important;
+  box-shadow: 0 6px 18px rgba(252, 76, 2, 0.32) !important;
+}
+.gps-btn-pause {
+  min-height: 44px; border-radius: 999px !important; font-size: 13.5px !important; font-weight: 800 !important;
+  background: #ef4444 !important; color: #ffffff !important; border: none !important;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28) !important;
+}
+.gps-btn-finish {
+  min-height: 44px; border-radius: 999px !important; font-size: 13.5px !important; font-weight: 800 !important;
+  background: #e2e8f0 !important; color: #0f172a !important; border: none !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+.gps-btn-finish:disabled, .gps-btn-pause:disabled {
+  opacity: 0.38; filter: grayscale(0.4);
+}
 .gps-run-item {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 11px; border-radius: 13px; background: #0a0e16;
-  border: 1px solid rgba(255, 94, 77, 0.2); margin-top: 8px;
+  padding: 10px 11px; border-radius: 13px; background: #0c1119;
+  border: 1px solid #1f2836; margin-top: 8px;
 }
 .gps-split-row {
   display: flex; justify-content: space-between; align-items: center;
@@ -917,7 +1025,6 @@ body {
   background: repeating-conic-gradient(#121822 0% 25%, #090d14 0% 50%) 50% / 16px 16px;
   display: block;
 }
-
 </style></head><body data-page="home">
 <header><div class="brand"><div class="brand-copy"><div class="eyebrow">PERSONAL COMMAND CENTRE</div><h1>DISCIPLINE OS</h1></div></div><div class="sub" id="todayLine" style="margin:9px 0 0">Build consistency. One day at a time.</div></header>
 <nav class="nav"><button class="active" data-tab="home"><b class="navicon today-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9.5"/></svg></b><span>Today</span></button><button data-tab="system"><b class="navicon" aria-hidden="true" style="filter:drop-shadow(0 0 6px rgba(17,210,239,0.7))"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 9 18 21 6 21 2 9 12 2"/><path d="M12 7v10M8 12h8"/></svg></b><span>System</span></button><button data-tab="fitness"><b class="navicon fitness-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M3.5 9.5v5M9 10v4M15 10v4M18 8v8M20.5 9.5v5M9 12h6"/></svg></b><span>Fitness</span></button><button data-tab="nutrition"><b class="navicon nutrition-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.8-2.5.1-4.5 2.5-5M12 7c2.5-2.2 5.6-1.1 6.8.8 2.4 3.8.1 11.3-3.3 13.5-1.6 1-2.5-.1-3.5-.1s-1.9 1.1-3.5.1C5.1 19.1 2.8 11.6 5.2 7.8 6.4 5.9 9.5 4.8 12 7Z"/><path d="M12 7c-1.2-1.1-2.8-1.4-4.1-1.1"/></svg></b><span>Nutrition</span></button><button data-tab="more"><b class="navicon more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></b><span>More</span></button></nav>
@@ -1143,40 +1250,52 @@ body {
 <div class="card"><div class="row"><h2>Daily activity</h2><button type="button" class="pill" id="healthSyncPill" style="min-height:28px;padding:4px 10px;cursor:pointer" onclick="openSettingsPanel('settingsConnected')" title="Manage Health Connect in Settings">Sync</button></div><div class="fitness-top"><div class="fitness-ring-card"><div class="dash-label">STEPS</div><div class="svg-ring-wrap" id="fitnessStepsRing" style="--ring:#ff5e4d"><svg class="svg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="svg-ring-track" cx="50" cy="50" r="42"/><circle class="svg-ring-fill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="svg-ring-center"><b id="activitySteps">0</b><small>STEPS</small></div></div><div class="dashboard-muted" id="fitnessStepsTarget">Daily goal</div></div><div class="fitness-ring-card"><div class="dash-label">DISTANCE</div><div class="svg-ring-wrap" id="fitnessDistanceRing" style="--ring:#ff9447"><svg class="svg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="svg-ring-track" cx="50" cy="50" r="42"/><circle class="svg-ring-fill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="svg-ring-center"><b id="activityDistance">—</b><small>KM</small></div></div><div class="dashboard-muted">Distance covered</div></div></div><div class="mini-health" style="margin-top:10px"><div class="dash-card"><div class="dash-label">HEART RATE</div><div class="dash-value" id="fitnessHeartRate">— <small>BPM</small></div><div class="dashboard-muted" id="fitnessHeartRateMeta">Connect Health Connect to sync</div></div><div class="dash-card"><div class="dash-label">SLEEP</div><div class="dash-value" id="fitnessSleep">— <small>hrs</small></div><div class="dashboard-muted" id="fitnessSleepMeta">Sleep summary</div></div></div><details style="margin-top:12px"><summary class="sub">Activity details · calories, duration and manual entry</summary><div style="padding-top:12px"><div class="activity-grid"><div class="activity-stat"><small>ACTIVE DURATION</small><strong id="activityDuration">— min</strong></div><div class="activity-stat"><small>AVERAGE PACE</small><strong id="activityPace">—</strong></div><div class="activity-stat"><small>ACTIVE BURN</small><strong id="activityCalories">— kcal</strong></div><div class="activity-stat"><small>RESTING HR</small><strong id="fitnessRestingHr">— BPM</strong></div></div><div class="sub" id="activityManualNote" style="margin-top:10px">Values below sync automatically from Health Connect when connected. Use manual entry only to override or if using the browser preview.</div><div class="grid"><div><label>Steps</label><input id="activityStepsInput" type="number" min="0" placeholder="e.g. 8500"></div><div><label>Distance (km)</label><input id="activityDistanceInput" type="number" min="0" step=".01" placeholder="e.g. 5.2"></div><div><label>Active duration (min)</label><input id="activityDurationInput" type="number" min="0" placeholder="e.g. 65"></div><div><label>Average pace (min/km)</label><input id="activityPaceInput" placeholder="e.g. 8:30"></div></div><button class="secondary" onclick="saveActivity()">Save activity</button></div></details></div>
 
 <div class="card gps-card" id="gpsTrackerCard">
-  <div class="row">
-    <div>
-      <div class="eyebrow" style="color:#ff9470;">OUTDOOR GPS · LIVE ROUTE</div>
-      <h2 style="margin:2px 0 0;">Run &amp; Walk Tracker</h2>
+  <div class="gps-header">
+    <div class="gps-mode-seg" id="gpsModeSeg">
+      <button type="button" class="active" data-gmode="run" onclick="setGpsMode('run')">Run</button>
+      <button type="button" data-gmode="walk" onclick="setGpsMode('walk')">Walk</button>
     </div>
-    <button type="button" class="ghost" id="gpsAudioBtn" style="min-height:30px;padding:4px 10px;font-size:11px;" onclick="toggleGpsAudioSplits()">🔊 1km Splits: ON</button>
-  </div>
-
-  <div class="gps-mode-seg" id="gpsModeSeg">
-    <button type="button" class="active" data-gmode="run" onclick="setGpsMode('run')">🏃 Run (Auto Brisk/Run)</button>
-    <button type="button" data-gmode="walk" onclick="setGpsMode('walk')">🚶 Walk (Auto Gait)</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button type="button" class="gps-icon-btn" id="gpsAudioBtn" onclick="toggleGpsAudioSplits()" title="1km Audio Splits">🔊</button>
+      <button type="button" class="gps-icon-btn" id="gpsExpandBtn" onclick="toggleGpsFullscreen()" title="Full-screen map">⤢</button>
+    </div>
   </div>
 
   <div class="gps-map-box">
     <div id="gpsLeafletMap"></div>
-    <svg id="gpsFallbackSvg" viewBox="0 0 320 215"></svg>
-    <span class="gps-gait-pill" id="gpsGaitBadge">Ready · GPS Standby</span>
-    <span class="gps-acc-pill" id="gpsAccBadge">Drift Filter ON</span>
+    <svg id="gpsFallbackSvg" viewBox="0 0 320 295"></svg>
+
+    <div class="gps-status-pill">
+      <span class="gps-live-dot" id="gpsLiveDot"></span>
+      <span id="gpsGaitBadge">Ready · GPS</span>
+    </div>
+    <div class="gps-compass-badge" id="gpsCompassBadge">N</div>
+
+    <div class="gps-map-fabs">
+      <button type="button" class="gps-fab active" id="gpsRecenterBtn" onclick="recenterGpsMap()" title="Re-center on my location" aria-label="Re-center map">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </button>
+    </div>
   </div>
 
-  <div class="gps-metrics">
-    <div class="gps-metric-box"><small>DISTANCE</small><b id="gpsDistVal">0.00 km</b></div>
-    <div class="gps-metric-box"><small>DURATION</small><b id="gpsTimeVal">00:00</b></div>
-    <div class="gps-metric-box"><small>AVG PACE</small><b id="gpsPaceVal">--:--</b></div>
+  <div class="gps-sheet">
+    <div class="gps-metrics">
+      <div class="gps-metric-box"><b id="gpsTimeVal">00:00</b><small>Time</small></div>
+      <div class="gps-metric-box"><b id="gpsPaceVal">--:--</b><small>Avg pace (/km)</small></div>
+      <div class="gps-metric-box"><b id="gpsDistVal">0.00</b><small>Distance (km)</small></div>
+    </div>
+
+    <div class="gps-controls" id="gpsControlsIdle">
+      <button type="button" class="gps-btn-primary" id="gpsStartBtn" onclick="startGpsSession()" style="grid-column:span 2;">Start</button>
+    </div>
+    <div class="gps-controls" id="gpsControlsActive" hidden>
+      <button type="button" class="gps-btn-pause" id="gpsPauseBtn" onclick="togglePauseGpsSession()">Pause</button>
+      <button type="button" class="gps-btn-finish" id="gpsFinishBtn" onclick="finishGpsSession()">Finish</button>
+    </div>
   </div>
 
-  <div class="actions">
-    <button id="gpsStartBtn" onclick="startGpsSession()" style="flex:1;">▶ Start GPS</button>
-    <button class="secondary" id="gpsPauseBtn" onclick="togglePauseGpsSession()" disabled>Pause</button>
-    <button class="danger" id="gpsFinishBtn" onclick="finishGpsSession()" disabled>Finish &amp; Save</button>
-  </div>
-
-  <details style="margin-top:12px;" id="gpsHistoryDetails">
-    <summary class="sub">Recent GPS routes &amp; Strava share cards (<span id="gpsRunsCount">0</span>)</summary>
+  <details style="margin-top:11px;" id="gpsHistoryDetails">
+    <summary class="sub">Recent routes &amp; share cards (<span id="gpsRunsCount">0</span>)</summary>
     <div id="gpsRunsList" style="margin-top:8px;"></div>
   </details>
 </div>
@@ -1261,7 +1380,7 @@ body {
 <details class="accordion settings-sub" id="settingsBackup"><summary><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> &nbsp; Backup &amp; Data</span><span class="pill">Local storage</span></summary><div class="accordion-body"><p class="sub">All records are stored locally on this device. Export backups regularly and keep a copy somewhere safe. Importing a backup replaces the current records.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><p class="sub">No account, subscription or internet connection is required after installation.</p><button class="danger" onclick="clearAll()">Delete all app data</button></div></details>
 </div></details>
 </section>
-<footer>DISCIPLINE OS 4.5.1 · THE SYSTEM · LOCAL-FIRST</footer></main>
+<footer>DISCIPLINE OS 4.6 · THE SYSTEM · LOCAL-FIRST</footer></main>
 <div id="appConfirm" hidden style="position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:22px" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" onclick="if(event.target===this)closeAppConfirm()"><div style="width:min(100%,360px);background:#151a20;border:1px solid #39444e;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009"><div id="appConfirmTitle" style="font-size:16px;font-weight:800;margin-bottom:8px">Discipline OS</div><div id="appConfirmMessage" class="sub" style="font-size:13px;margin-bottom:18px">Are you sure?</div><div class="actions" style="justify-content:flex-end"><button class="secondary" onclick="closeAppConfirm()">Cancel</button><button id="appConfirmOk" class="danger" onclick="acceptAppConfirm()">Delete</button></div></div></div>
 
 <div id="appToast" class="toast" role="status" aria-live="polite"></div>
@@ -1421,7 +1540,7 @@ function renderWeightHistory(dates){let a=db.measurements.filter(x=>(!dates||dat
 
 function toggleHabit(i,on){haptic(10);snapshotTargets(activeDate);let a=dayChecks(activeDate);db.checks[activeDate]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}function habitHTML(id){let el=$(id);if(!el)return;let done=dayChecks(activeDate);el.innerHTML=db.habits.map((h,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${esc(h)}</span></label>`).join('')}function editHabits(){showAppPrompt({title:'Edit daily habits',hint:'Enter up to 10 habits, one per line.',value:db.habits.join('\n'),multiline:true},raw=>{let a=raw.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(a.length){db.habits=a;save();showToast('Habits updated')}})} function resetHabits(){db.checks[activeDate]=[];save()}
 function sleepMinutes(a,b){if(!a||!b)return 0;let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number),m=bh*60+bm-(ah*60+am);return m<0?m+1440:m}function updateSleepDuration(){let s=db.sleep[activeDate]||{},a=$('bedtime').value||s.bedtime,b=$('waketime').value||s.waketime,m=sleepMinutes(a,b);$('sleepDuration').textContent=m?`Planned sleep window: ${Math.floor(m/60)}h ${m%60}m`:'Enter bedtime and wake time to see the planned sleep window.'}function saveSleep(){db.sleep[activeDate]={bedtime:$('bedtime').value,waketime:$('waketime').value};$('sleepStatus').textContent='Sleep schedule saved.';save()}function saveDailyPlan(){db.dailyPlans=db.dailyPlans||{};db.restDays=db.restDays||{};db.dailyPlans[activeDate]={...(db.dailyPlans[activeDate]||{}),note:$('planNote').value};db.restDays[activeDate]=$('restDay').checked;$('planStatus').textContent='Note saved for '+formatDate(activeDate)+'.';save()}
-function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v4.5-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
+function exportData(){let stamp=new Date().toISOString();db.backupMeta={exportedAt:stamp};let safeAi={...(db.aiConfig||{}),apiKey:''};let payload={...db,aiConfig:safeAi,backupVersion:8,appVersion:'3.6.2-preview',exportedAt:stamp};localStorage.setItem(KEY,JSON.stringify(db));let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='discipline-os-backup-'+today()+'-v4.6-preview.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);renderLifestyleMeta()}function importData(e){let f=e.target.files[0];e.target.value='';if(!f)return;showAppConfirm('Importing will replace the records currently on this device. Export a backup first. Continue?',()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.data&&typeof x.data==='object')x=x.data;if(!x.habits||!x.checks)throw 0;let prevKey=db.aiConfig?.apiKey||'';let d=defaults();db={...d,...x,nutritionTargets:{...d.nutritionTargets,...(x.nutritionTargets||{})},exerciseLibrary:x.exerciseLibrary||{},workoutTemplates:x.workoutTemplates||{},splitDays:x.splitDays||['Push','Pull','Legs','Upper','Lower'],targetHistory:x.targetHistory||{},activities:x.activities||{},stepTarget:x.stepTarget||10000,workouts:x.workouts||[],study:x.study||[],measurements:x.measurements||[],nutrition:x.nutrition||{},checks:x.checks||{}};if(!db.aiConfig?.apiKey&&prevKey)db.aiConfig={...(db.aiConfig||{}),apiKey:prevKey};save();showToast('✓ Backup imported safely')}catch(err){showToast('Backup file could not be read.',true)}};r.readAsText(f)},{confirmLabel:'Import',danger:false})}function clearAll(){showAppConfirm('Permanently delete all Discipline OS data on this device? Export a backup first.',()=>{localStorage.removeItem(KEY);db=defaults();save()},{confirmLabel:'Delete all'})}
 
 function consistencyDays(){let d=new Date(today()+'T12:00:00'),count=0;for(let i=0;i<366;i++){let k=localDate(d),has=(db.checks[k]||[]).length>0||(db.study||[]).some(x=>x.date===k&&studySeconds(x)>0)||(db.workouts||[]).some(x=>x.date===k);if(!has&&!(db.restDays||{})[k])break;count++;d.setDate(d.getDate()-1)}return count}
 function renderLifestyleMeta(){if($('consistencyStreak'))$('consistencyStreak').textContent=consistencyDays()+' days';let t=db.backupMeta?.exportedAt,days=t?Math.floor((Date.now()-new Date(t).getTime())/86400000):null;$('backupReminder').textContent=!t?'No backup recorded yet · export a JSON backup and keep it outside the phone.':days>=7?'Backup reminder · last export was '+days+' days ago. Make a fresh copy.':'Last backup exported '+days+' day(s) ago · keep another copy outside the device.'}
@@ -3299,7 +3418,7 @@ searchFoods = async function () {
 
 
 /* ============================================================================
-   DISCIPLINE OS v4.5 — STRAVA-STYLE LIVE GPS RUN & WALK TRACKER
+   DISCIPLINE OS v4.6 — REFINED STRAVA-STYLE LIVE GPS + COMPASS CONE + RE-CENTER
 ============================================================================ */
 (function initGpsTracker() {
   let gpsMode = "run";
@@ -3311,15 +3430,20 @@ searchFoods = async function () {
   let gpsStartMs = 0;
   let gpsElapsedMs = 0;
   let gpsDistMeters = 0;
-  let gpsPoints = []; // [{lat, lng, t, acc}]
-  let gpsSplits = []; // [{km, sec}]
+  let gpsPoints = [];
+  let gpsSplits = [];
   let gpsLastKmMark = 0;
   let gpsLastSplitSec = 0;
   let gpsWakeLock = null;
 
   let leafMap = null;
   let leafPoly = null;
-  let leafDot = null;
+  let leafUserMarker = null;
+  let autoFollow = true;
+  let lastLatLng = null;
+  let currentHeading = 0;
+  let compassBound = false;
+
   let currentSummaryRun = null;
   let currentShareStyle = "amoled";
 
@@ -3340,7 +3464,7 @@ searchFoods = async function () {
     if (!secPerKm || !Number.isFinite(secPerKm) || secPerKm <= 0 || secPerKm > 3600) return "--:--";
     const m = Math.floor(secPerKm / 60);
     const s = Math.round(secPerKm % 60);
-    return `${m}:${String(s).padStart(2, "0")} /km`;
+    return `${m}:${String(s).padStart(2, "0")}`;
   }
 
   function fmtDur(sec) {
@@ -3353,10 +3477,37 @@ searchFoods = async function () {
 
   function detectGait(speedMps) {
     const kmh = (speedMps || 0) * 3.6;
-    if (kmh < 1.2) return "Standing / Slow";
+    if (kmh < 1.2) return "Ready";
     if (kmh < 5.4) return "Walking";
     if (kmh < 7.5) return "Brisk Walk";
     return "Running";
+  }
+
+  function headingToCardinal(deg) {
+    const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    return dirs[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+  }
+
+  function updateHeadingVisual(deg) {
+    if (!Number.isFinite(deg)) return;
+    currentHeading = ((deg % 360) + 360) % 360;
+    const cone = document.getElementById("gpsHeadingConeSvg");
+    if (cone) cone.style.transform = `rotate(${currentHeading.toFixed(1)}deg)`;
+    const badge = document.getElementById("gpsCompassBadge");
+    if (badge) badge.textContent = headingToCardinal(currentHeading);
+  }
+
+  function bindCompassSensor() {
+    if (compassBound) return;
+    compassBound = true;
+    const handler = e => {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === "number") heading = e.webkitCompassHeading;
+      else if (e.alpha !== null && e.alpha !== undefined) heading = (360 - e.alpha) % 360;
+      if (heading !== null) updateHeadingVisual(heading);
+    };
+    window.addEventListener("deviceorientationabsolute", handler, true);
+    window.addEventListener("deviceorientation", handler, true);
   }
 
   function speakSplit(km, splitSec) {
@@ -3364,32 +3515,128 @@ searchFoods = async function () {
     try {
       const m = Math.floor(splitSec / 60);
       const s = Math.round(splitSec % 60);
-      const msg = `${km} kilometer completed. Split pace ${m} minutes ${s} seconds.`;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(msg);
+      const u = new SpeechSynthesisUtterance(`${km} kilometer. Pace ${m} minutes ${s} seconds.`);
       u.rate = 1.02;
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
 
-  function initLeafletIfAvailable(lat, lng) {
-    if (!window.L || leafMap) return;
+  function createHeadingIcon() {
+    return window.L.divIcon({
+      className: "",
+      iconSize: [48, 48],
+      iconAnchor: [24, 24],
+      html: `<div class="gps-user-marker">
+        <svg id="gpsHeadingConeSvg" class="gps-heading-cone" viewBox="0 0 48 48" style="transform:rotate(${currentHeading}deg)">
+          <defs>
+            <linearGradient id="coneGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="24,24 10,2 38,2" fill="url(#coneGrad)" />
+        </svg>
+        <div class="gps-blue-dot"></div>
+      </div>`
+    });
+  }
+
+  function initLeafletMap(lat, lng) {
+    if (!window.L) return;
+    if (leafMap) {
+      leafMap.invalidateSize();
+      return;
+    }
     try {
       const el = document.getElementById("gpsLeafletMap");
       if (!el) return;
-      leafMap = window.L.map(el, { zoomControl: false, attributionControl: false }).setView([lat, lng], 16);
-      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(leafMap);
-      leafPoly = window.L.polyline([], { color: "#ff5e4d", weight: 4.5, opacity: 0.95 }).addTo(leafMap);
-      leafDot = window.L.circleMarker([lat, lng], { radius: 6, fillColor: "#11d2ef", color: "#ffffff", weight: 2, fillOpacity: 1 }).addTo(leafMap);
+      leafMap = window.L.map(el, {
+        zoomControl: false,
+        attributionControl: false,
+        preferCanvas: true
+      }).setView([lat, lng], 16);
+
+      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        keepBuffer: 4,
+        updateWhenIdle: false
+      }).addTo(leafMap);
+
+      leafPoly = window.L.polyline([], {
+        color: "#fc4c02",
+        weight: 5,
+        opacity: 0.96,
+        lineJoin: "round",
+        lineCap: "round"
+      }).addTo(leafMap);
+
+      leafUserMarker = window.L.marker([lat, lng], { icon: createHeadingIcon(), interactive: false }).addTo(leafMap);
+
+      // If user drags map manually, turn off auto-follow until they tap Re-Center
+      leafMap.on("dragstart", () => {
+        autoFollow = false;
+        const btn = document.getElementById("gpsRecenterBtn");
+        if (btn) btn.classList.remove("active");
+      });
     } catch (e) {}
   }
+
+  // Pre-load map immediately when Fitness tab opens so it feels instant
+  function preloadMapPreview() {
+    bindCompassSensor();
+    const saved = localStorage.getItem("dos_last_gps");
+    let defLat = 22.5726, defLng = 88.3639;
+    if (saved) {
+      try { const p = JSON.parse(saved); if (p.lat && p.lng) { defLat = p.lat; defLng = p.lng; } } catch (e) {}
+    }
+    if (!leafMap && window.L) initLeafletMap(defLat, defLng);
+    if (navigator.geolocation && !gpsRunning) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude: lat, longitude: lng } = pos.coords;
+          lastLatLng = [lat, lng];
+          localStorage.setItem("dos_last_gps", JSON.stringify({ lat, lng }));
+          initLeafletMap(lat, lng);
+          if (leafMap && leafUserMarker) {
+            leafUserMarker.setLatLng([lat, lng]);
+            if (autoFollow) leafMap.setView([lat, lng], 16, { animate: true });
+          }
+        },
+        () => {},
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: 6000 }
+      );
+    }
+  }
+
+  window.recenterGpsMap = function () {
+    haptic(10);
+    autoFollow = true;
+    const btn = document.getElementById("gpsRecenterBtn");
+    if (btn) btn.classList.add("active");
+    if (leafMap && lastLatLng) {
+      leafMap.setView(lastLatLng, Math.max(leafMap.getZoom(), 16), { animate: true });
+    } else {
+      preloadMapPreview();
+    }
+  };
+
+  window.toggleGpsFullscreen = function () {
+    haptic(8);
+    const card = document.getElementById("gpsTrackerCard");
+    if (!card) return;
+    const isFs = card.classList.toggle("fullscreen");
+    const btn = document.getElementById("gpsExpandBtn");
+    if (btn) btn.textContent = isFs ? "✕" : "⤢";
+    setTimeout(() => { if (leafMap) leafMap.invalidateSize(); }, 180);
+  };
 
   function renderFallbackSvg() {
     const svg = document.getElementById("gpsFallbackSvg");
     if (!svg) return;
     if (leafMap) { svg.innerHTML = ""; return; }
     if (gpsPoints.length < 2) {
-      svg.innerHTML = `<text x="160" y="112" fill="#8d9aa6" font-size="11" text-anchor="middle">${gpsRunning ? "Acquiring GPS route..." : "Tap Start GPS to map your route"}</text>`;
+      svg.innerHTML = `<text x="160" y="150" fill="#8d9aa6" font-size="11" text-anchor="middle">${gpsRunning ? "Acquiring GPS signal..." : "Tap Start to record live route"}</text>`;
       return;
     }
     const lats = gpsPoints.map(p => p.lat), lngs = gpsPoints.map(p => p.lng);
@@ -3399,17 +3646,17 @@ searchFoods = async function () {
     const spanLng = Math.max(0.0004, maxLng - minLng);
     const pts = gpsPoints.map(p => {
       const x = 28 + ((p.lng - minLng) / spanLng) * 264;
-      const y = 187 - ((p.lat - minLat) / spanLat) * 158;
+      const y = 265 - ((p.lat - minLat) / spanLat) * 230;
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     }).join(" ");
     const last = pts.split(" ").pop().split(",");
-    svg.innerHTML = `<polyline fill="none" stroke="#ff5e4d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /><circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#11d2ef" stroke="#fff" stroke-width="2" />`;
+    svg.innerHTML = `<polyline fill="none" stroke="#fc4c02" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /><circle cx="${last[0]}" cy="${last[1]}" r="5.5" fill="#38bdf8" stroke="#fff" stroke-width="2" />`;
   }
 
   function updateGpsUi() {
     const sec = (gpsElapsedMs + (gpsRunning && !gpsPaused ? Math.max(0, Date.now() - gpsStartMs) : 0)) / 1000;
     const km = gpsDistMeters / 1000;
-    if ($("gpsDistVal")) $("gpsDistVal").textContent = km.toFixed(2) + " km";
+    if ($("gpsDistVal")) $("gpsDistVal").textContent = km.toFixed(2);
     if ($("gpsTimeVal")) $("gpsTimeVal").textContent = fmtDur(sec);
     if ($("gpsPaceVal")) $("gpsPaceVal").textContent = km >= 0.05 ? fmtPace(sec / km) : "--:--";
     renderFallbackSvg();
@@ -3423,14 +3670,17 @@ searchFoods = async function () {
 
   window.toggleGpsAudioSplits = function () {
     gpsAudioOn = !gpsAudioOn;
-    if ($("gpsAudioBtn")) $("gpsAudioBtn").textContent = gpsAudioOn ? "🔊 1km Splits: ON" : "🔇 1km Splits: OFF";
+    if ($("gpsAudioBtn")) $("gpsAudioBtn").textContent = gpsAudioOn ? "🔊" : "🔇";
+    showToast(gpsAudioOn ? "1 km audio splits ON" : "1 km audio splits OFF");
   };
 
   window.startGpsSession = async function () {
-    if (!navigator.geolocation) return showToast("GPS is not supported on this device.", true);
+    if (!navigator.geolocation) return showToast("GPS not supported on this device.", true);
     haptic(14);
+    bindCompassSensor();
     gpsRunning = true;
     gpsPaused = false;
+    autoFollow = true;
     gpsElapsedMs = 0;
     gpsStartMs = Date.now();
     gpsDistMeters = 0;
@@ -3439,10 +3689,13 @@ searchFoods = async function () {
     gpsLastKmMark = 0;
     gpsLastSplitSec = 0;
 
-    if ($("gpsStartBtn")) $("gpsStartBtn").disabled = true;
-    if ($("gpsPauseBtn")) { $("gpsPauseBtn").disabled = false; $("gpsPauseBtn").textContent = "Pause"; }
-    if ($("gpsFinishBtn")) $("gpsFinishBtn").disabled = false;
-    if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Acquiring GPS…";
+    if (leafPoly) leafPoly.setLatLngs([]);
+    if ($("gpsControlsIdle")) $("gpsControlsIdle").hidden = true;
+    if ($("gpsControlsActive")) $("gpsControlsActive").hidden = false;
+    if ($("gpsPauseBtn")) $("gpsPauseBtn").textContent = "Pause";
+    if ($("gpsLiveDot")) $("gpsLiveDot").className = "gps-live-dot on";
+    if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Locating GPS…";
+    if ($("gpsRecenterBtn")) $("gpsRecenterBtn").classList.add("active");
 
     try { if ("wakeLock" in navigator) gpsWakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
 
@@ -3450,29 +3703,27 @@ searchFoods = async function () {
     gpsWatchId = navigator.geolocation.watchPosition(
       pos => {
         if (!gpsRunning || gpsPaused) return;
-        const { latitude: lat, longitude: lng, accuracy: acc, speed } = pos.coords;
-        if ($("gpsAccBadge")) $("gpsAccBadge").textContent = `GPS ±${Math.round(acc || 0)}m`;
-
-        // GPS Drift Filter: ignore poor accuracy (> 35m)
+        const { latitude: lat, longitude: lng, accuracy: acc, speed, heading } = pos.coords;
         if (acc && acc > 35) return;
 
-        const nowT = Date.now();
-        initLeafletIfAvailable(lat, lng);
+        lastLatLng = [lat, lng];
+        localStorage.setItem("dos_last_gps", JSON.stringify({ lat, lng }));
+        initLeafletMap(lat, lng);
 
+        if (Number.isFinite(heading) && heading >= 0) updateHeadingVisual(heading);
+
+        const nowT = Date.now();
         if (gpsPoints.length > 0) {
           const prev = gpsPoints[gpsPoints.length - 1];
           const dM = haversineM(prev.lat, prev.lng, lat, lng);
           const dtSec = Math.max(0.5, (nowT - prev.t) / 1000);
           const calcSpeed = dM / dtSec;
-
-          // Ignore micro-jitter (< 3m) or impossible teleport spikes (> 12 m/s ~ 43 km/h)
           if (dM < 3 || calcSpeed > 12) return;
 
           gpsDistMeters += dM;
           const gait = detectGait(Number.isFinite(speed) && speed >= 0 ? speed : calcSpeed);
-          if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = `${gpsMode === "run" ? "🏃" : "🚶"} ${gait}`;
+          if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = `${gait} · ±${Math.round(acc || 0)}m`;
 
-          // Check 1 km split
           const curKmInt = Math.floor(gpsDistMeters / 1000);
           if (curKmInt > gpsLastKmMark) {
             const totalSec = (gpsElapsedMs + (Date.now() - gpsStartMs)) / 1000;
@@ -3481,40 +3732,43 @@ searchFoods = async function () {
             gpsLastSplitSec = totalSec;
             gpsSplits.push({ km: curKmInt, sec: Math.round(splitSec) });
             speakSplit(curKmInt, splitSec);
-            showToast(`KM ${curKmInt} · ${fmtPace(splitSec)}`);
+            showToast(`KM ${curKmInt} · ${fmtPace(splitSec)} /km`);
           }
         } else {
-          if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = `${gpsMode === "run" ? "🏃" : "🚶"} GPS Locked`;
+          if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = `Live · ±${Math.round(acc || 0)}m`;
         }
 
         gpsPoints.push({ lat, lng, t: nowT });
-        if (leafMap && leafPoly && leafDot) {
+        if (leafMap && leafPoly && leafUserMarker) {
           leafPoly.addLatLng([lat, lng]);
-          leafDot.setLatLng([lat, lng]);
-          leafMap.panTo([lat, lng], { animate: true });
+          leafUserMarker.setLatLng([lat, lng]);
+          if (autoFollow) leafMap.panTo([lat, lng], { animate: true });
         }
         updateGpsUi();
       },
       err => {
         showToast("GPS error: " + (err.message || "Enable Location permission"), true);
-        if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "GPS Permission Needed";
+        if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Location Needed";
       },
-      { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
+      { enableHighAccuracy: true, maximumAge: 1500, timeout: 15000 }
     );
   };
 
   window.togglePauseGpsSession = function () {
     if (!gpsRunning) return;
+    haptic(10);
     if (!gpsPaused) {
       gpsPaused = true;
       gpsElapsedMs += Math.max(0, Date.now() - gpsStartMs);
       if ($("gpsPauseBtn")) $("gpsPauseBtn").textContent = "Resume";
-      if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "⏸ Paused";
+      if ($("gpsLiveDot")) $("gpsLiveDot").className = "gps-live-dot paused";
+      if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Paused";
     } else {
       gpsPaused = false;
       gpsStartMs = Date.now();
       if ($("gpsPauseBtn")) $("gpsPauseBtn").textContent = "Pause";
-      if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Resumed…";
+      if ($("gpsLiveDot")) $("gpsLiveDot").className = "gps-live-dot on";
+      if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Live";
     }
     updateGpsUi();
   };
@@ -3529,10 +3783,13 @@ searchFoods = async function () {
     if (gpsTimerId) { clearInterval(gpsTimerId); gpsTimerId = null; }
     try { if (gpsWakeLock) { gpsWakeLock.release(); gpsWakeLock = null; } } catch (e) {}
 
-    if ($("gpsStartBtn")) $("gpsStartBtn").disabled = false;
-    if ($("gpsPauseBtn")) { $("gpsPauseBtn").disabled = true; $("gpsPauseBtn").textContent = "Pause"; }
-    if ($("gpsFinishBtn")) $("gpsFinishBtn").disabled = true;
-    if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Ready · GPS Standby";
+    const card = document.getElementById("gpsTrackerCard");
+    if (card && card.classList.contains("fullscreen")) toggleGpsFullscreen();
+
+    if ($("gpsControlsIdle")) $("gpsControlsIdle").hidden = false;
+    if ($("gpsControlsActive")) $("gpsControlsActive").hidden = true;
+    if ($("gpsLiveDot")) $("gpsLiveDot").className = "gps-live-dot";
+    if ($("gpsGaitBadge")) $("gpsGaitBadge").textContent = "Ready · GPS";
 
     const totalSec = Math.max(1, Math.round(gpsElapsedMs / 1000));
     const km = Number((gpsDistMeters / 1000).toFixed(2));
@@ -3554,12 +3811,11 @@ searchFoods = async function () {
     };
     db.gpsRuns.unshift(runObj);
 
-    // Sync into Daily Activity & System Daily Quest
     const t = today();
     db.activities[t] = db.activities[t] || {};
     db.activities[t].distance = Number(((Number(db.activities[t].distance) || 0) + km).toFixed(2));
     db.activities[t].duration = (Number(db.activities[t].duration) || 0) + Math.max(1, Math.round(totalSec / 60));
-    if (runObj.avgPaceSec) db.activities[t].pace = fmtPace(runObj.avgPaceSec).replace(" /km", "");
+    if (runObj.avgPaceSec) db.activities[t].pace = fmtPace(runObj.avgPaceSec);
     snapshotTargets(t);
     save();
     renderGpsHistory();
@@ -3575,22 +3831,19 @@ searchFoods = async function () {
 
     if (style === "amoled") {
       const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, "#071426");
-      grad.addColorStop(0.55, "#03050a");
+      grad.addColorStop(0, "#0b1424");
+      grad.addColorStop(0.55, "#05070c");
       grad.addColorStop(1, "#000000");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
-
-      // Subtle corner frame
-      ctx.strokeStyle = "rgba(17, 210, 239, 0.35)";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.lineWidth = 2;
       ctx.strokeRect(24, 24, W - 48, H - 48);
     }
 
-    // Header
-    ctx.fillStyle = "#11d2ef";
-    ctx.font = "800 22px system-ui, sans-serif";
-    ctx.fillText("DISCIPLINE OS · THE SYSTEM", 54, 78);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "800 21px system-ui, sans-serif";
+    ctx.fillText("DISCIPLINE OS", 54, 78);
 
     ctx.fillStyle = "#ffffff";
     ctx.font = "900 44px system-ui, sans-serif";
@@ -3600,7 +3853,6 @@ searchFoods = async function () {
     ctx.font = "600 22px system-ui, sans-serif";
     ctx.fillText(run.date, 54, 170);
 
-    // Route Polyline
     const pts = run.points || [];
     if (pts.length >= 2) {
       const lats = pts.map(p => p[0]), lngs = pts.map(p => p[1]);
@@ -3611,9 +3863,9 @@ searchFoods = async function () {
       const boxX = 80, boxY = 220, boxW = W - 160, boxH = 380;
 
       ctx.save();
-      ctx.shadowColor = "#ff5e4d";
-      ctx.shadowBlur = 18;
-      ctx.strokeStyle = "#ff5e4d";
+      ctx.shadowColor = "#fc4c02";
+      ctx.shadowBlur = 16;
+      ctx.strokeStyle = "#fc4c02";
       ctx.lineWidth = 9;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -3625,14 +3877,13 @@ searchFoods = async function () {
       });
       ctx.stroke();
 
-      // Start & End dots
       const sx = boxX + ((pts[0][1] - minLng) / spanLng) * boxW;
       const sy = boxY + boxH - ((pts[0][0] - minLat) / spanLat) * boxH;
       const ex = boxX + ((pts[pts.length - 1][1] - minLng) / spanLng) * boxW;
       const ey = boxY + boxH - ((pts[pts.length - 1][0] - minLat) / spanLat) * boxH;
       ctx.shadowBlur = 0;
       ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(sx, sy, 10, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#11d2ef"; ctx.beginPath(); ctx.arc(ex, ey, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(ex, ey, 11, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     } else {
       ctx.fillStyle = "#64748b";
@@ -3640,12 +3891,11 @@ searchFoods = async function () {
       ctx.fillText("Route recorded indoors / low GPS signal", 120, 410);
     }
 
-    // Bottom Stats
     const statY = 720;
     const cols = [
       { lbl: "DISTANCE", val: `${run.distanceKm.toFixed(2)} km`, x: 54 },
       { lbl: "TIME", val: fmtDur(run.durationSec), x: 280 },
-      { lbl: "AVG PACE", val: fmtPace(run.avgPaceSec).replace(" /km", ""), x: 500 }
+      { lbl: "AVG PACE", val: fmtPace(run.avgPaceSec), x: 500 }
     ];
     cols.forEach(col => {
       ctx.fillStyle = "#94a3b8";
@@ -3671,7 +3921,7 @@ searchFoods = async function () {
     if (spWrap) {
       const splits = run.splits || [];
       spWrap.innerHTML = splits.length
-        ? `<div class="eyebrow" style="margin-top:4px;">PER-KM SPLITS</div>` + splits.map(sp => `<div class="gps-split-row"><span>KM ${sp.km}</span><b>${fmtPace(sp.sec)}</b></div>`).join("")
+        ? `<div class="eyebrow" style="margin-top:4px;">PER-KM SPLITS</div>` + splits.map(sp => `<div class="gps-split-row"><span>KM ${sp.km}</span><b>${fmtPace(sp.sec)} /km</b></div>`).join("")
         : `<div class="sub">Complete 1+ km to see per-kilometer pace splits.</div>`;
     }
     $("gpsSummaryModal").hidden = false;
@@ -3712,8 +3962,8 @@ searchFoods = async function () {
       ? list.slice(0, 10).map(r => `
         <div class="gps-run-item">
           <div>
-            <b style="font-size:13px;">${r.mode === "run" ? "🏃 Run" : "🚶 Walk"} · ${r.distanceKm.toFixed(2)} km</b>
-            <div class="sub">${r.date} · ${fmtDur(r.durationSec)} · ${fmtPace(r.avgPaceSec)}</div>
+            <b style="font-size:13px;">${r.mode === "run" ? "Run" : "Walk"} · ${r.distanceKm.toFixed(2)} km</b>
+            <div class="sub">${r.date} · ${fmtDur(r.durationSec)} · ${fmtPace(r.avgPaceSec)} /km</div>
           </div>
           <button class="secondary" style="min-height:32px;padding:4px 10px;font-size:11px;" onclick="openGpsRunById('${r.id}')">Share Card</button>
         </div>`).join("")
@@ -3722,11 +3972,14 @@ searchFoods = async function () {
 
   const _origRenderFit = window.renderFitness;
   if (typeof _origRenderFit === "function") {
-    window.renderFitness = function () { _origRenderFit.apply(this, arguments); renderGpsHistory(); };
+    window.renderFitness = function () {
+      _origRenderFit.apply(this, arguments);
+      renderGpsHistory();
+      setTimeout(preloadMapPreview, 120);
+    };
   }
   setTimeout(renderGpsHistory, 350);
 })();
-
 </script>
 <div class="sys-banner" id="sysBanner"><div class="sys-tag" id="sysBannerTag">[ ! ] NOTIFICATION</div><div style="font-size:13px;font-weight:750;margin-top:4px;color:#f8fafc;" id="sysBannerText"></div></div>
 
