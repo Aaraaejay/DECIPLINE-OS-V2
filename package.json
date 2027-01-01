@@ -1,8 +1,8 @@
 {
   "name": "discipline-os",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "private": true,
-  "description": "Discipline OS v4.4 \u2014 AI Photo Vision, Offline Food DB, Anti-Loophole Penalty, Wake Button & Long-Term Stats",
+  "description": "Discipline OS v4.5 \u2014 Strava-Style Live GPS Run/Walk Tracker, 1km Audio Splits, Drift Filter & Shareable Route Cards",
   "scripts": {
     "cap:sync": "npx cap sync android"
   },
